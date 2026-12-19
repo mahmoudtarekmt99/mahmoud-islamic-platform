@@ -1,574 +1,176 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#073f4a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="مهام محمود">
-<meta name="application-name" content="مهام محمود">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>ملف مهام محمود طارق</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة نور الإسلام — مع مستر محمود طارق</title>
+<meta name="description" content="منصة إسلامية تفاعلية: اختبارات في القرآن والسيرة والصلاة والأذكار، آية اليوم، سبحة إلكترونية، نقاط وشهادة.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b5d4e">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#eef3f6;--card:#fff;--ink:#102a38;--muted:#55707f;--teal:#0b6e6b;--teal2:#073f4a;
---amber:#e9a13b;--amber-bg:#fdf0da;--green:#178a4c;--green-bg:#e2f4e9;--blue:#1769c2;--blue-bg:#e3effc;
---red:#c0392b;--red-bg:#fbe7e4;--purple:#6d4fc2;--purple-bg:#ece7fb;--line:#d6e2ea;--soft:#e8f0f4}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1820;--card:#132630;--ink:#eaf3f8;--muted:#a9bfcc;
---teal:#2bb3ac;--amber-bg:#3a2c14;--green:#4cc984;--green-bg:#123324;--blue:#6aa9ec;--blue-bg:#152d47;
---red:#f08a7d;--red-bg:#3d1d18;--purple:#b39df0;--purple-bg:#2a2148;--line:#24414f;--soft:#1a3442}}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);
-font-size:17px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-h1,h2,h3{font-family:"Cairo",sans-serif;margin:0;line-height:1.35}
-.wrap{max-width:900px;margin:0 auto;padding:0 14px 48px}
-
-/* رأس بسيط */
-.hero{background:linear-gradient(135deg,var(--teal2),#0b6e6b);color:#fff;text-align:center;
-padding:30px 18px 24px;border-radius:0 0 26px 26px}
-.hero h1{font-size:clamp(1.9rem,7vw,2.8rem);font-weight:900}
-.hero p{margin:8px auto 0;opacity:.94;max-width:520px}
-.hero .date{display:inline-block;margin-top:14px;background:rgba(0,0,0,.22);
-padding:5px 16px;border-radius:999px;font-weight:700;font-size:.95rem}
-
-/* أزرار كبيرة سريعة */
-.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0 4px}
-.quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-min-height:112px;padding:14px 8px;background:var(--card);border:2px solid var(--line);
-border-radius:22px;text-decoration:none;color:var(--ink);font-family:"Cairo";
-font-weight:800;font-size:1rem;text-align:center;line-height:1.4}
-.quick a:active{border-color:var(--teal);transform:scale(.97)}
-.quick .ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;
-border-radius:18px;color:#fff;flex:none}
-.ico.teal{background:#0b6e6b}.ico.amber{background:#d98a1f}.ico.blue{background:#1769c2}
-.ico.purple{background:#6d4fc2}.ico.dark{background:#24292f}.ico.red{background:#c0392b}
-@media(max-width:380px){.quick{grid-template-columns:1fr 1fr}.quick a{min-height:104px}}
-
-/* بحث وفلترة */
-.tools{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 8px}
-.search{display:flex;align-items:center;gap:10px;background:var(--card);
-border:2px solid var(--line);border-radius:16px;padding:2px 16px}
-.search:focus-within{border-color:var(--teal)}
-.search svg{flex:none;color:var(--muted)}
-.search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);
-font:inherit;min-height:52px;outline:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{flex:1 1 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);
-font:inherit;font-weight:800;padding:10px 14px;min-height:50px;border-radius:999px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.count{color:var(--muted);font-size:.95rem;margin:8px 2px 0;font-weight:600}
-
-/* أقسام وكروت */
-section{margin-top:28px}
-section>h2{font-size:1.5rem;font-weight:800;margin-bottom:12px}
-section>h2::before{content:"";display:inline-block;width:8px;height:26px;border-radius:4px;
-background:var(--amber);margin-inline-end:10px;vertical-align:-4px}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
-padding:18px;display:flex;flex-direction:column;gap:8px}
-.card h3{font-size:1.18rem;font-weight:800}
-.card p,.card li{color:var(--muted)}
-.card p{margin:0}
-.card ul{margin:0;padding-inline-start:22px}
-.badge{align-self:flex-start;font-size:.88rem;font-weight:800;padding:4px 14px;border-radius:999px}
-.b-done{background:var(--green-bg);color:var(--green)}
-.b-work{background:var(--blue-bg);color:var(--blue)}
-.b-wait{background:var(--amber-bg);color:#b06f10}
-@media(prefers-color-scheme:dark){.b-wait{color:var(--amber)}}
-.b-block{background:var(--red-bg);color:var(--red)}
-.b-soon{background:var(--purple-bg);color:var(--purple)}
-.next{background:var(--soft);border-radius:14px;padding:10px 14px}
-.next b{color:var(--teal)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:auto;
-padding:12px 18px;border-radius:14px;background:var(--teal);color:#fff;text-decoration:none;
-font-family:"Cairo";font-weight:800;font-size:1.05rem;text-align:center}
-.btn:active{transform:scale(.98)}
-.btn.alt{background:var(--soft);color:var(--teal)}
-.btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
-.btns .btn{margin-top:0}
-.hidden{display:none!important}
-.empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:1.1rem}
-
-/* مواعيد */
-.timeline{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px}
-.tl{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
-.tl:last-child{border-bottom:0}
-.tl .d{flex:none;width:78px;text-align:center;background:var(--amber-bg);color:#b06f10;
-border-radius:14px;padding:8px 2px;font-family:"Cairo";font-weight:800;line-height:1.35}
-@media(prefers-color-scheme:dark){.tl .d{color:var(--amber)}}
-.tl .d small{display:block;font-size:.8rem;font-weight:700}
-.tl p{margin:2px 0 0;color:var(--muted)}
-
-/* جدول الحصص */
-.lessons-summary{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
-@media(min-width:720px){.lessons-summary{grid-template-columns:1fr 1fr}}
-.lesson-total{font-family:"Cairo";font-size:1.45rem;font-weight:900;color:var(--teal)}
-.lesson-grand{background:linear-gradient(135deg,var(--teal2),#0b6e6b);color:#fff;border-radius:20px;
-padding:18px;text-align:center;margin-bottom:12px}
-.lesson-grand .lesson-total{color:#fff;font-size:2rem}
-.tracker{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
-.tracker h3{font-size:1.2rem;font-weight:800;margin-bottom:4px}
-.tracker .hint{color:var(--muted);margin:0 0 12px}
-.week-row{display:grid;grid-template-columns:1fr 86px 86px 44px;gap:8px;align-items:center;
-padding:10px 0;border-bottom:1px dashed var(--line)}
-.week-row:last-child{border-bottom:0}
-.week-row.head{font-family:"Cairo";font-weight:800;color:var(--muted);font-size:.92rem;padding-top:0}
-.week-row label{font-weight:700}
-.week-row input[type="number"]{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;
-background:var(--soft);color:var(--ink);font:inherit;font-weight:800;text-align:center;padding:6px}
-.week-row input[type="number"]:focus{border-color:var(--teal);outline:none}
-.week-row input[type="checkbox"]{width:30px;height:30px;accent-color:var(--teal);justify-self:center}
-@media(max-width:480px){.week-row{grid-template-columns:1fr 68px 68px 38px;gap:6px}
-.week-row.head{font-size:.82rem}}
-
-footer{margin-top:40px;text-align:center;color:var(--muted)}
-footer b{font-family:"Cairo";color:var(--teal);font-size:1.1rem}
-@media(prefers-reduced-motion:reduce){.btn:active,.quick a:active{transform:none}}
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <h1>ملف مهام محمود طارق</h1>
-  <p>كل شغلك في مكان واحد يا محمود بيه — اضغط على أي زر توصل على طول.</p>
-  <span class="date">آخر تحديث: الأربعاء 16 ديسمبر 2026</span>
-</header>
-
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f8f5;color:#12352c}
+header{background:linear-gradient(135deg,#0b5d4e,#12836b 60%,#c9a227);color:#fff;padding:26px 16px;text-align:center}
+header h1{margin:0;font-size:32px}header p{margin:6px 0 0;opacity:.95}
+.wrap{max-width:980px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid #dcebe3;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(11,93,78,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{background:#fff;border:2px solid #dcebe3;border-radius:18px;padding:18px 10px;text-align:center;cursor:pointer;font-size:16px}
+.tile:hover{border-color:#12836b}.tile .ic{font-size:38px;display:block}.tile.locked{opacity:.55;cursor:not-allowed}
+.tile.done{border-color:#c9a227;background:#fffbe9}
+button{background:#0b5d4e;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:16px;cursor:pointer}
+button.alt{background:#c9a227;color:#12352c}button.ghost{background:#e7f2ec;color:#0b5d4e}
+input{padding:12px;border:2px solid #cfe3d8;border-radius:12px;font-size:16px;width:100%;margin:6px 0}
+.opt{display:block;width:100%;text-align:right;background:#f2f8f5;color:#12352c;border:2px solid #dcebe3;margin:8px 0}
+.opt.right{background:#d9f2e2;border-color:#1a9e5c}.opt.wrong{background:#fde3e3;border-color:#d64545}
+.bar{height:12px;background:#e7f2ec;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#12836b,#c9a227)}
+.badge{display:inline-block;background:#fff3c4;border:1px solid #c9a227;border-radius:99px;padding:4px 12px;margin:2px}
+.hidden{display:none}.big{font-size:22px;line-height:1.9}.center{text-align:center}
+#tasbeehBtn{width:170px;height:170px;border-radius:50%;font-size:20px;background:radial-gradient(circle at 35% 30%,#1aa37f,#0b5d4e)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#e7f2ec;border:2px solid #cfe3d8;border-radius:99px;padding:10px 14px;cursor:pointer}.chip.on{background:#fff3c4;border-color:#c9a227}.namegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.namecard{background:#f2f8f5;border:2px solid #dcebe3;border-radius:16px;padding:14px;text-align:center;cursor:pointer}.map{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stop{background:#e7f2ec;border-radius:14px;padding:10px}.stop.done{background:#fff3c4}footer{text-align:center;padding:24px;color:#5b7a6e}
+@media print{header,.noprint{display:none}}
+</style></head><body>
+<header><div style="font-size:44px">🕌</div><h1>منصة نور الإسلام</h1><p>مع مستر محمود طارق 💛 اختبارات وأذكار وتدبّر</p></header>
 <div class="wrap">
+<section id="profile" class="card">
+<h2>👋 أهلًا بيك</h2><div id="profileView"></div>
+<div id="profileForm"><input id="pname" placeholder="اسمك"><input id="page" type="number" min="3" max="99" placeholder="عمرك">
+<button onclick="saveProfile()">ابدأ 🚀</button></div>
+</section>
 
-  <nav class="quick" aria-label="روابط سريعة">
-    <a href="https://mahmoudtarekmt99.github.io/1000-words-and-sentences/teacher.html" target="_blank" rel="noopener">
-      <span class="ico teal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17V9M13 17V5M18 17v-7"/></svg></span>
-      📊 لوحة متابعة الطلاب</a>
-    <a href="#my-folder">
-      <span class="ico amber"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-      📁 ملفاتي وشهاداتي</a>
-    <a href="#private-lessons">
-      <span class="ico teal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15h4M7 18h7"/></svg></span>
-      📅 جدول الحصص</a>
-    <a href="https://mahmoudtarekmt99.github.io/1000-words-and-sentences/" target="_blank" rel="noopener">
-      <span class="ico blue"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
-      موقع 1000 كلمة</a>
-    <a href="https://mahmoudtarekmt99.github.io/mahmoud-tarek-english-library/" target="_blank" rel="noopener">
-      <span class="ico purple"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
-      مكتبة الإنجليزي</a>
-    <a href="https://mahmoudtarekmt99.github.io/mahmoud-islamic-platform/" target="_blank" rel="noopener">
-      <span class="ico teal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span>
-      🌙 المنصة الإسلامية</a>
-    <a href="https://github.com/mahmoudtarekmt99" target="_blank" rel="noopener">
-      <span class="ico dark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
-      حسابي على GitHub</a>
-    <a href="https://drive.google.com/drive/folders/1iMWFN-0wWgz8gOdsvPKtkTnrtCtcAPtU" target="_blank" rel="noopener">
-      <span class="ico teal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5l5 2.5-5 2.5z"/><path d="M12 17v3M8 21h8"/></svg></span>
-      عروض خامس — درايف</a>
-    <a href="https://drive.google.com/drive/folders/1BHxCXtXduhooGQs_L7wBpAUXXPRfwTds" target="_blank" rel="noopener">
-      <span class="ico amber"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-      أوراق العمل — درايف</a>
-    <a href="https://create.kahoot.it/details/grade-5-unit-2-plant-a-seed/c2d0784d-2a7f-4d04-9d32-7dfecf54b3fa" target="_blank" rel="noopener">
-      <span class="ico red"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v4a6 6 0 0 1-12 0z"/><path d="M6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4l.5 4h-5z"/></svg></span>
-      Kahoot خامس</a>
-  </nav>
+<section id="home">
+<div class="card"><h2>🚀 ابدأ من هنا</h2><div class="grid" id="homeGrid"></div></div>
+<div class="card center"><h2>🌟 آية اليوم</h2><p class="big" id="ayah"></p><p id="ayahRef"></p></div>
+</section>
 
-  <div class="tools">
-    <label class="search">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="دوّر على مهمة… مثال: Kahoot" aria-label="بحث في المهام">
-    </label>
-    <div class="chips" id="chips" role="group" aria-label="فلترة حسب الحالة">
-      <button class="chip" data-f="all" aria-pressed="true">الكل</button>
-      <button class="chip" data-f="done" aria-pressed="false">تم</button>
-      <button class="chip" data-f="wait" aria-pressed="false">مستني منك</button>
-      <button class="chip" data-f="soon" aria-pressed="false">جاي قريب</button>
-      <button class="chip" data-f="work" aria-pressed="false">متابعة</button>
-      <button class="chip" data-f="block" aria-pressed="false">متوقف</button>
-    </div>
-    <p class="count" id="count"></p>
-  </div>
+<section id="quizzes" class="hidden"><div class="card"><button class="ghost noprint" onclick="show('home')">🏠 الرئيسية</button>
+<h2>📝 الاختبارات</h2><p>الاختبارات مقفولة بالترتيب 🔒 — اجتز الاختبار بـ70% أو أكثر ليُفتح الذي بعده. كل الاختبارات هنا في نفس الرابط.</p>
+<div class="grid" id="quizGrid"></div></div></section>
 
-  <!-- ١ دلوقتي -->
-  <section data-sec>
-    <h2>دلوقتي</h2>
-    <div class="grid">
-      <article class="card" data-status="done">
-        <span class="badge b-done">تم اليوم</span>
-        <h3>تصحيح منصة إتقان: 71 تسليم</h3>
-        <p>خلصوا كلهم وبقى بانتظار التصحيح <b>صفر</b>: رابع A ‏12 · B ‏6 · C ‏18 · D ‏15 · خامس A ‏18 · ثالث متوسط 2.</p>
-        <div class="next"><b>الخطوة الجاية:</b> الرد الجاهز للإدارة عندك في الشات — انسخه وابعهته.</div>
-      </article>
+<section id="quiz" class="hidden"><div class="card">
+<button class="ghost" onclick="show('quizzes')">↩️ كل الاختبارات</button>
+<h2 id="qTitle"></h2><div class="bar"><i id="qBar" style="width:0%"></i></div>
+<p id="qMeta"></p><p class="big" id="qText"></p><div id="qOpts"></div><p id="qWhy"></p>
+<button id="qNext" class="hidden" onclick="nextQ()">التالي ⏭️</button>
+<div id="qResult"></div></div></section>
 
-      <article class="card" data-status="wait">
-        <span class="badge b-wait">مستني منك</span>
-        <h3>خطط سادس — الفصل الثاني</h3>
-        <p>12 خطة جاهزة ولسه ما اتبعتتش لرُمي محجوب. راجع التواريخ الأول.</p>
-        <ul>
-          <li>النصف الأول: الخميس 24 ديسمبر</li>
-          <li>النصف الثاني: الخميس 31 ديسمبر</li>
-          <li>النهائي: الثلاثاء 5 يناير 2027</li>
-        </ul>
-        <div class="next"><b>الخطوة الجاية:</b> قولّي «ابعت» وأجهّز الإرسال.</div>
-      </article>
-
-      <article class="card" data-status="block">
-        <span class="badge b-block">متوقف — محتاجك</span>
-        <h3>ألعاب Wordwall</h3>
-        <p>الموقع واقف على تحقق «Verify you are human»، فلسه مفيش ألعاب جاهزة — اللي في العروض أسئلة احتياطية بس.</p>
-        <div class="next"><b>الخطوة الجاية:</b> عدّي التحقق بنفسك، وأنا أعمل الألعاب بعدها.</div>
-      </article>
-
-      <article class="card" data-status="wait">
-        <span class="badge b-wait">مستني تسجيلك</span>
-        <h3>فيديو مكة بصوتك</h3>
-        <p>الفيديو الأول جاهز والسكريبت المرتب عندك في الشات.</p>
-        <div class="next"><b>الخطوة الجاية:</b> سجّل الريكورد وابعهته، وأركّب الفيديو التاني.</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ٢ شغلي وروابطي -->
-  <section data-sec>
-    <h2>شغلي وروابطي</h2>
-    <div class="grid">
-      <article class="card" data-status="done">
-        <span class="badge b-done">تم</span>
-        <h3>خامس — الوحدات 2 إلى 6</h3>
-        <p>كل وحدة 7 دروس وحوالي 120 شريحة تفاعلية متحركة، فيديو قصة، ولعبة Kahoot رابطها جوه العرض.</p>
-        <ul>
-          <li>2: Plant a Seed · 3: The Best T-Shirt</li>
-          <li>4: Our Planet · 5: Reuse and Recycle</li>
-          <li>6: Crazy about Wildlife!</li>
-        </ul>
-        <div class="btns">
-          <a class="btn" href="https://drive.google.com/drive/folders/1iMWFN-0wWgz8gOdsvPKtkTnrtCtcAPtU" target="_blank" rel="noopener">افتح مجلد الدرايف</a>
-          <a class="btn alt" href="https://create.kahoot.it/details/grade-5-unit-2-plant-a-seed/c2d0784d-2a7f-4d04-9d32-7dfecf54b3fa" target="_blank" rel="noopener">Kahoot الوحدة 2</a>
-        </div>
-      </article>
-
-      <article class="card" data-status="done">
-        <span class="badge b-done">تم</span>
-        <h3>ثالث متوسط — ريفيجن الوحدة 6</h3>
-        <p>113 شريحة متحركة + فيديو اتجاهات + Kahoot ‏12 سؤال جوه العرض. النسخة الخفيفة (3.8 ميجا) عندك في الشات لو الأصلية علّقت.</p>
-      </article>
-
-      <article class="card" data-status="done">
-        <span class="badge b-done">تم</span>
-        <h3>رابع — Finn's Letter</h3>
-        <p>الوحدة 8 درس 5: فيديو عائلة سعودية ولعبة Kahoot ‏12 سؤال.</p>
-        <a class="btn" href="https://create.kahoot.it/details/grade-4-unit-8-lesson-5-finn-s-letter/3079a2e4-fda1-488b-85ca-1218729c41e1" target="_blank" rel="noopener">افتح لعبة Kahoot</a>
-      </article>
-
-      <article class="card" data-status="done">
-        <span class="badge b-done">تم</span>
-        <h3>أوراق العمل من 15 للنهاية</h3>
-        <p>7 عروض تفاعلية: رابع 15–18، خامس 15–16، ثالث متوسط 15. مفاتيح الإجابة مخفية للمعلم.</p>
-        <a class="btn" href="https://drive.google.com/drive/folders/1BHxCXtXduhooGQs_L7wBpAUXXPRfwTds" target="_blank" rel="noopener">افتح مجلد الدرايف</a>
-      </article>
-
-      <article class="card" data-status="done">
-        <span class="badge b-done">منشور وشغال</span>
-        <h3>موقع 1000 كلمة وجملة</h3>
-        <p>100 يوم × 10 كلمات بصورة وترجمة ونطق واختبار يومي. تقدم الطلاب وتسجيلاتهم توصلك في لوحة المتابعة.</p>
-        <div class="btns">
-          <a class="btn" href="https://mahmoudtarekmt99.github.io/1000-words-and-sentences/teacher.html" target="_blank" rel="noopener">📊 لوحة متابعة الطلاب</a>
-          <a class="btn alt" href="https://mahmoudtarekmt99.github.io/1000-words-and-sentences/" target="_blank" rel="noopener">موقع الطلاب</a>
-        </div>
-      </article>
-
-      <article class="card" data-status="done">
-        <span class="badge b-done">منشور وشغال</span>
-        <h3>مكتبة محمود طارق للإنجليزي</h3>
-        <p>اختبار تحديد مستوى، خطة لكل مستوى، مهارات أربع، قواعد بالعربي، وفيديوهات.</p>
-        <a class="btn" href="https://mahmoudtarekmt99.github.io/mahmoud-tarek-english-library/" target="_blank" rel="noopener">افتح المكتبة</a>
-      </article>
-
-      <article class="card" data-status="work">
-        <span class="badge b-work">متابعة</span>
-        <h3>منصة إتقان وملف الإنجاز</h3>
-        <p>تحضيرات وواجبات وحصص مباشرة لفصولك (137 طالب)، وملف الإنجاز شغال: مبادرات وشهادات وتخطيط.</p>
-        <div class="next"><b>لسه:</b> واجبات بأثر رجعي، وباقي الشهادات والشواهد.</div>
-      </article>
-
-      <article class="card" data-status="block">
-        <span class="badge b-block">متوقف — من المنصة</span>
-        <h3>تخزين ملفات المنصة بايظ</h3>
-        <p>الملفات بتظهر في القوائم بس بتفتح بـ«Bucket not found». إدارة المنصة لازم تصلّحه.</p>
-        <div class="next"><b>الخطوة الجاية:</b> بلّغ الإدارة، وأول ما يتصلح أعيد الرفع.</div>
-      </article>
-
-      <article class="card" data-status="done">
-        <span class="badge b-done">تم</span>
-        <h3>ثالث متوسط — اختبارات وتعابير</h3>
-        <p>نماذج اختبارات سابقة والتعابير المقررة عندك في الشات. التركيز: Your Life Story وYour lifestyle.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ٣ مواعيد جاية -->
-  <section data-sec>
-    <h2>مواعيد جاية</h2>
-    <div class="timeline">
-      <div class="tl" data-status="soon"><div class="d">22<small>ديسمبر</small></div>
-        <div><h3>ورشة خالد عبد الناصر</h3><p>التعليم المتمايز — تدريب قسم الإنجليزي.</p></div></div>
-      <div class="tl" data-status="soon"><div class="d">24<small>ديسمبر</small></div>
-        <div><h3>تسليم النصف الأول من خطط سادس</h3><p>لرُمي محجوب، والمراجعة عند أحمد عبد الحليم.</p></div></div>
-      <div class="tl" data-status="soon"><div class="d">29<small>ديسمبر</small></div>
-        <div><h3>ورشة عمرو حمدي — بلوم</h3><p>الحزمة جاهزة. لسه تأكيد الوقت والمنصة والرابط قبل 28 ديسمبر.</p></div></div>
-      <div class="tl" data-status="soon"><div class="d">31<small>ديسمبر</small></div>
-        <div><h3>تسليم النصف الثاني من خطط سادس</h3><p>لقائد الفريق.</p></div></div>
-      <div class="tl" data-status="soon"><div class="d">5<small>يناير 2027</small></div>
-        <div><h3>النسخ النهائية لخطط سادس</h3><p>آخر موعد للنسخ المعتمدة.</p></div></div>
-    </div>
-    <div class="grid" style="margin-top:12px">
-      <article class="card" data-status="done">
-        <span class="badge b-done">تم 15 ديسمبر</span>
-        <h3>ورشة تويوسي — الطلاقة</h3>
-        <p>العرض اتسلم والورشة اتعقدت.</p>
-      </article>
-      <article class="card" data-status="done">
-        <span class="badge b-done">جاهز</span>
-        <h3>ورشة الذكاء الاصطناعي للمعلمين</h3>
-        <p>عرض عربي كامل بفيديوهات و15 أداة — لسه من غير تاريخ.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ٤ متابعاتي -->
-  <section data-sec>
-    <h2>متابعاتي</h2>
-    <div class="grid">
-      <article class="card" data-status="work">
-        <span class="badge b-work">متابعة كل 3 ساعات</span>
-        <h3>الوظائف وردود الإيميل</h3>
-        <p>اتقدم على الوظائف المختارة، والسيرة الذاتية جاهزة. أي رد بيوصلك تقرير بيه على طول.</p>
-      </article>
-      <article class="card" data-status="work">
-        <span class="badge b-work">كل يوم الصبح</span>
-        <h3>تدريب طلاقة الإنجليزي</h3>
-        <p>فيديو shadowing و5 تعبيرات وموضوع كلام — وصلنا لليوم الخامس.</p>
-        <div class="next"><b>مستني منك:</b> ريكورد اليوم الثالث والرابع، دقيقة لكل واحد.</div>
-      </article>
-      <article class="card" data-status="wait">
-        <span class="badge b-wait">مستني خطوتك</span>
-        <h3>كورس From Zero to Hero</h3>
-        <p>حزمة الطباعة وردود الإطلاق جاهزة.</p>
-        <div class="next"><b>الخطوة الجاية:</b> اطبع نسخة تجريبية، امسح 3 أكواد QR، وابعت سعر النسخة.</div>
-      </article>
-      <article class="card" data-status="wait">
-        <span class="badge b-wait">مستني رد الورشة</span>
-        <h3>شباك UPVC</h3>
-        <p>قائمة الفحص والرسالة الجاهزة عندك.</p>
-        <div class="next"><b>تنبيه:</b> ما تدفعش عربون قبل الرد كتابةً على الزجاج والتسليح والضمان.</div>
-      </article>
-    </div>
-  </section>
+<section id="adhkar" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🤲 الأذكار</h2><div id="adhkarList"></div></div>
+<div class="card center"><h2>📿 السبحة الإلكترونية</h2>
+<p><select id="dhikr" style="font-size:18px;padding:10px;border-radius:12px">
+<option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صلِّ وسلم على نبينا محمد</option></select></p>
+<button id="tasbeehBtn" onclick="tasbeeh()">اضغط<br><span id="tCount" style="font-size:40px">0</span></button>
+<p><button class="ghost" onclick="resetT()">تصفير</button></p></div></section>
 
 
-  <!-- جدول الحصص -->
-  <section data-sec id="private-lessons">
-    <h2>📅 جدول الحصص</h2>
-    <div class="lessons-summary">
-      <article class="card" data-status="work">
-        <span class="badge b-work">الحصة 80 ريال</span>
-        <h3>أستاذ عبدالله الشهراني — لأولاده</h3>
-        <p>الأسبوع الأول: 5 حصص · الأسبوع الحالي: 4 حصص</p>
-        <p class="lesson-total"><span id="abdullah-count">9</span> حصص = <span id="abdullah-total">720</span> ريال</p>
-      </article>
-      <article class="card" data-status="work">
-        <span class="badge b-work">الحصة 50 ريال</span>
-        <h3>فراس</h3>
-        <p>الأسبوع الأول: 4 حصص · الأسبوع الحالي: 4 حصص</p>
-        <p class="lesson-total"><span id="firas-count">8</span> حصص = <span id="firas-total">400</span> ريال</p>
-      </article>
-    </div>
-    <div class="lesson-grand" data-status="work">
-      <h3>إجمالي الحصص</h3>
-      <p class="lesson-total"><span id="lessons-grand-total">1120</span> ريال</p>
-    </div>
-    <div class="tracker" data-status="work">
-      <h3>متابعة كل أسبوع لحد نهاية الشهر</h3>
-      <p class="hint">اكتب عدد الحصص في كل أسبوع وعلّم ✓ لما الأسبوع يخلص. بيتحفظ على جهازك وبيتحسب لوحده.</p>
-      <div class="week-row head" aria-hidden="true">
-        <span>الأسبوع</span><span>الشهراني</span><span>فراس</span><span>تم</span>
-      </div>
-      <div class="week-row">
-        <label for="abdullah-w1">الأسبوع الأول</label>
-        <input type="number" id="abdullah-w1" data-student="abdullah" min="0" max="30" inputmode="numeric" value="5" aria-label="حصص عبدالله الشهراني الأسبوع الأول">
-        <input type="number" id="firas-w1" data-student="firas" min="0" max="30" inputmode="numeric" value="4" aria-label="حصص فراس الأسبوع الأول">
-        <input type="checkbox" id="done-w1" aria-label="الأسبوع الأول تم">
-      </div>
-      <div class="week-row">
-        <label for="abdullah-w2">الأسبوع الحالي</label>
-        <input type="number" id="abdullah-w2" data-student="abdullah" min="0" max="30" inputmode="numeric" value="4" aria-label="حصص عبدالله الشهراني الأسبوع الحالي">
-        <input type="number" id="firas-w2" data-student="firas" min="0" max="30" inputmode="numeric" value="4" aria-label="حصص فراس الأسبوع الحالي">
-        <input type="checkbox" id="done-w2" aria-label="الأسبوع الحالي تم">
-      </div>
-      <div class="week-row">
-        <label for="abdullah-w3">الأسبوع الثالث</label>
-        <input type="number" id="abdullah-w3" data-student="abdullah" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص عبدالله الشهراني الأسبوع الثالث">
-        <input type="number" id="firas-w3" data-student="firas" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص فراس الأسبوع الثالث">
-        <input type="checkbox" id="done-w3" aria-label="الأسبوع الثالث تم">
-      </div>
-      <div class="week-row">
-        <label for="abdullah-w4">الأسبوع الرابع</label>
-        <input type="number" id="abdullah-w4" data-student="abdullah" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص عبدالله الشهراني الأسبوع الرابع">
-        <input type="number" id="firas-w4" data-student="firas" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص فراس الأسبوع الرابع">
-        <input type="checkbox" id="done-w4" aria-label="الأسبوع الرابع تم">
-      </div>
-      <div class="week-row">
-        <label for="abdullah-w5">لحد نهاية الشهر</label>
-        <input type="number" id="abdullah-w5" data-student="abdullah" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص عبدالله الشهراني لحد نهاية الشهر">
-        <input type="number" id="firas-w5" data-student="firas" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص فراس لحد نهاية الشهر">
-        <input type="checkbox" id="done-w5" aria-label="نهاية الشهر تم">
-      </div>
-    </div>
-  </section>
+<section id="creative" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>✨ تحديات نور</h2><div id="dailyBox"></div>
+<h3>🗺️ خريطة نور</h3><div class="map" id="noorMap"></div>
+<h3>⏱️ تحدي 60 ثانية</h3><p>5 أسئلة سريعة من كل الاختبارات.</p><button onclick="quickStart()">ابدأ التحدي</button><div id="quickBox"></div></div></section>
 
-  <!-- ٥ ملفاتي -->
-  <section data-sec id="my-folder">
-    <h2>📁 ملفاتي — شهاداتي والسيرة الذاتية</h2>
-    <p>🔒 فولدر خاص على Google Drive — يفتح بحسابك بس.</p>
-    <a class="btn" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">📁 افتح فولدر ملفاتي الخاص</a>
-    <div class="grid">
-      <article class="card" data-status="done">
-        <span class="badge b-done">السيرة الذاتية</span>
-        <h3>CV محمود طارق</h3>
-        <p>كل النسخ: إنجليزي ATS، إنجليزي مصممة، وعربي.</p>
-        <div class="btns">
-          <a class="btn" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">CV إنجليزي ATS — PDF</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">CV إنجليزي — Word</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">CV إنجليزي مصممة — PDF</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">السيرة الذاتية بالعربي — PDF</a>
-        </div>
-      </article>
-      <article class="card" data-status="done">
-        <span class="badge b-done">ملف الإنجاز</span>
-        <h3>ملف الإنجاز المهني</h3>
-        <p>ملف الإنجاز الكامل (39 صفحة) وكل الشهادات في ملف واحد.</p>
-        <div class="btns">
-          <a class="btn" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">افتح ملف الإنجاز</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">كل الشهادات في ملف واحد (21)</a>
-        </div>
-      </article>
-      <article class="card" data-status="done" style="grid-column:1/-1">
-        <span class="badge b-done">21 شهادة</span>
-        <h3>شهاداتي — كل شهادة لوحدها</h3>
-        <p>اضغط على أي شهادة تفتح على طول.</p>
-        <div class="btns">
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 التعلم عن بعد — Teams وNoorSpace (إدراك)</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 التفكير الناقد واتخاذ القرار (إدراك)</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 بناء الفريق — Savoy</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 شهادة Savoy</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 كمبيوتر وMicrosoft Office</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 إنجليزي عام ومحادثة</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 مهارات المكاتب الأمامية — TVET</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 8 مهارات لكسب العميل — Savoy</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 سلامة الغذاء HACCP</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 التحفيز — Savoy</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 تدريب المدربين TOT — تمهيدي</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 Craft Training — Savoy</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 تدريب المدربين TOT — 5 أيام 2020</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 الإتيكيت المهني (إدراك)</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 مهارات القيادة (إدراك)</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 محاور النجاح الستة (إدراك)</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 إدارة وتنظيم الوقت والتعامل مع الضغوط</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 اكتشاف الذات — Aspire</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 إنجليزي للعمل — British Council</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 Business English — الجامعة الأمريكية AUC</a>
-          <a class="btn alt" href="https://drive.google.com/drive/folders/1j-So6QT9QAYV4N9VvKFdv3al1WGfLcyU" target="_blank" rel="noopener">🎓 Training Supplier — 2020</a>
-        </div>
-      </article>
-    </div>
-  </section>
+<section id="names" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🌟 أسماء الله الحسنى</h2><p>اضغط أي اسم لتعرف معناه باختصار.</p><input id="nameSearch" placeholder="ابحث عن اسم..." oninput="renderNames()"><div class="namegrid" id="namesGrid"></div><p class="big" id="nameMeaning"></p></div></section>
 
-  <p class="empty hidden" id="empty">مفيش حاجة مطابقة يا محمود بيه — جرّب كلمة تانية.</p>
+<section id="stories" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>📚 قصص الأنبياء التفاعلية</h2><div id="storyBox"></div></div></section>
 
-  <footer>
-    <p><b>ملف مهام محمود طارق</b><br>عايز تضيف أو تحدّث حاجة؟ قولّي في الشات وأنا أحدثه على طول.</p>
-  </footer>
+<section id="pillars" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🕌 أركان الإسلام والإيمان</h2><h3>أركان الإسلام الخمسة</h3><div class="chips" id="islamPillars"></div>
+<h3>أركان الإيمان الستة</h3><div class="chips" id="imanPillars"></div><p class="big" id="pillarInfo"></p></div></section>
+
+<section id="tracker" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>✅ متابعة اليوم والحفظ</h2><h3>صلوات اليوم</h3><div class="chips" id="prayerTrack"></div>
+<h3>📖 حفظي من جزء عمّ</h3><div class="chips" id="hifzTrack"></div><p id="trackMsg"></p></div></section>
+<section id="progress" class="hidden"><div class="card"><button class="ghost noprint" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🏅 إنجازي</h2><div id="progView"></div>
+<p class="noprint"><button onclick="window.print()">🎓 طباعة الشهادة / التقرير</button>
+<button class="alt" onclick="shareReport()">📋 نسخ تقريري</button></p></div></section>
 </div>
-
+<footer>منصة نور الإسلام — مع مستر محمود طارق 💛<br>تقدمك محفوظ على جهازك.</footer>
 <script>
-(function(){
-  var q=document.getElementById('q'),chips=document.getElementById('chips'),
-  count=document.getElementById('count'),empty=document.getElementById('empty'),
-  items=[].slice.call(document.querySelectorAll('[data-status]')),
-  secs=[].slice.call(document.querySelectorAll('[data-sec]')),filter='all';
-  function apply(){
-    var term=q.value.trim().toLowerCase(),shown=0;
-    items.forEach(function(el){
-      var show=(filter==='all'||el.getAttribute('data-status')===filter)&&
-               (!term||el.textContent.toLowerCase().indexOf(term)>-1);
-      el.classList.toggle('hidden',!show); if(show)shown++;
-    });
-    secs.forEach(function(s){
-      s.classList.toggle('hidden',!s.querySelector('[data-status]:not(.hidden)'));
-    });
-    empty.classList.toggle('hidden',shown>0);
-    count.textContent=shown===items.length?'كل المهام ظاهرة ('+items.length+')'
-                                          :'ظاهر '+shown+' من '+items.length;
-  }
-  q.addEventListener('input',apply);
-  chips.addEventListener('click',function(e){
-    var b=e.target.closest('.chip'); if(!b)return;
-    filter=b.getAttribute('data-f');
-    [].forEach.call(chips.children,function(c){
-      c.setAttribute('aria-pressed',c===b?'true':'false');});
-    apply();
-  });
-  apply();
-})();
-</script>
-<script>
-(function(){
-  var KEY='mahmoud-private-lessons-v1',PRICE={abdullah:80,firas:50},
-  inputs=[].slice.call(document.querySelectorAll('#private-lessons input')),
-  saved={};
-  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){saved={};}
-  inputs.forEach(function(el){
-    if(Object.prototype.hasOwnProperty.call(saved,el.id)){
-      if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id];
-    }
-  });
-  function count(student){
-    return inputs.filter(function(el){return el.getAttribute('data-student')===student;})
-      .reduce(function(sum,el){return sum+(parseInt(el.value,10)||0);},0);
-  }
-  function update(save){
-    var a=count('abdullah'),f=count('firas');
-    document.getElementById('abdullah-count').textContent=a;
-    document.getElementById('abdullah-total').textContent=a*PRICE.abdullah;
-    document.getElementById('firas-count').textContent=f;
-    document.getElementById('firas-total').textContent=f*PRICE.firas;
-    document.getElementById('lessons-grand-total').textContent=
-      a*PRICE.abdullah+f*PRICE.firas;
-    if(save){
-      var data={};
-      inputs.forEach(function(el){
-        data[el.id]=el.type==='checkbox'?el.checked:el.value;});
-      try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
-    }
-  }
-  inputs.forEach(function(el){
-    el.addEventListener('input',function(){update(true);});
-    el.addEventListener('change',function(){update(true);});
-  });
-  update(false);
-})();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
+const QUIZZES=[{"id": "ghafir", "icon": "💛", "title": "أسئلة في سورة غافر", "desc": "الاختبار رقم (1) — 20 سؤالًا", "qs": [{"q": "ما رقم سورة غافر في المصحف؟", "o": ["38", "39", "40", "41"], "a": 2, "w": "سورة غافر هي السورة رقم 40."}, {"q": "كم عدد آيات سورة غافر؟", "o": ["75", "82", "85", "88"], "a": 2, "w": "عدد آياتها 85 آية."}, {"q": "سورة غافر سورة...", "o": ["مدنية", "مكية", "نصفها مكي ونصفها مدني", "نزلت في الطائف"], "a": 1, "w": "سورة غافر مكية."}, {"q": "من أسماء سورة غافر أيضًا...", "o": ["المؤمن", "الأحقاف", "الشورى", "الجاثية"], "a": 0, "w": "تسمى أيضًا سورة المؤمن."}, {"q": "بمَ تبدأ سورة غافر؟", "o": ["الم", "حم", "طسم", "يس"], "a": 1, "w": "تبدأ بـ«حم»."}, {"q": "من أين أخذت السورة اسم «غافر»؟", "o": ["من قوله تعالى: «غَافِرِ الذَّنبِ وَقَابِلِ التَّوْبِ»", "من اسم رجل مؤمن", "من أول كلمة فيها", "من آخر آية فيها"], "a": 0, "w": "من الآية الثالثة."}, {"q": "ما الصفتان المذكورتان بعد «غافر الذنب» في الآية الثالثة؟", "o": ["شديد العقاب ذي الطول", "الرحمن الرحيم", "العليم الحكيم", "السميع البصير"], "a": 0, "w": "«شديد العقاب ذي الطول»."}, {"q": "ماذا يفعل حملة العرش ومن حوله للمؤمنين؟", "o": ["يكتبون أعمالهم", "يستغفرون لهم", "ينزلون عليهم المطر", "يحاسبونهم"], "a": 1, "w": "يستغفرون للمؤمنين (الآية 7)."}, {"q": "إلى من أُرسل موسى عليه السلام كما ذكرت السورة؟", "o": ["فرعون وهامان وقارون", "فرعون فقط", "قارون والسامري", "هامان فقط"], "a": 0, "w": "الآية 24."}, {"q": "ماذا قال فرعون عن موسى؟", "o": ["إنه رسول كريم", "إنه ساحر كذاب", "إنه ملك", "إنه شاعر"], "a": 1, "w": "الآية 24."}, {"q": "من الرجل الذي دافع عن موسى في قصر فرعون؟", "o": ["هامان", "قارون", "رجل مؤمن من آل فرعون يكتم إيمانه", "السامري"], "a": 2, "w": "الآية 28."}, {"q": "ما الحجة التي قالها المؤمن من آل فرعون؟", "o": ["أتقتلون رجلًا أن يقول ربي الله وقد جاءكم بالبينات", "موسى أقوى منكم", "موسى من بني إسرائيل", "اتركوه لأنه قريبي"], "a": 0, "w": "الآية 28."}, {"q": "أي نبي ذُكر أن قوم فرعون شكّوا فيه من قبل؟", "o": ["إبراهيم", "يوسف", "عيسى", "نوح"], "a": 1, "w": "يوسف عليه السلام (الآية 34)."}, {"q": "ماذا طلب فرعون من هامان أن يبني له؟", "o": ["قصرًا", "سدًّا", "صرحًا", "معبدًا"], "a": 2, "w": "الآية 36."}, {"q": "لماذا أراد فرعون بناء الصرح؟", "o": ["ليصل إلى أسباب السماوات فيطّلع إلى إله موسى", "ليحفظ الكنوز", "ليسكن فيه", "ليراقب النيل"], "a": 0, "w": "الآيتان 36–37."}, {"q": "كيف وصف المؤمن من آل فرعون الحياة الدنيا؟", "o": ["دار قرار", "متاع", "جنة", "دار خلود"], "a": 1, "w": "الآية 39."}, {"q": "كيف وصف المؤمن من آل فرعون الآخرة؟", "o": ["دار متاع", "دار القرار", "دار لعب", "دار نسيان"], "a": 1, "w": "الآية 39."}, {"q": "ما اليوم الذي حذّر منه المؤمن قومه وسمّته السورة «يوم التناد»؟", "o": ["يوم عاشوراء", "يوم القيامة", "يوم بدر", "يوم الجمعة"], "a": 1, "w": "الآية 32."}, {"q": "ماذا قال الله تعالى في السورة عن الدعاء؟", "o": ["ادعوني أستجب لكم", "لا تدعوا إلا في المسجد", "الدعاء للأنبياء فقط", "ادعوا الملائكة"], "a": 0, "w": "الآية 60."}, {"q": "بمَ خُتمت السورة من العبرة؟", "o": ["السفر في الأرض والنظر في عاقبة الذين من قبل", "بناء القصور", "جمع المال", "ترك الدعاء"], "a": 0, "w": "الآية 82."}]}, {"id": "seerah", "icon": "🌙", "title": "أسئلة عن حياة النبي ﷺ", "desc": "السيرة النبوية — 10 أسئلة", "qs": [{"q": "أين وُلد النبي ﷺ؟", "o": ["المدينة", "مكة", "الطائف", "الشام"], "a": 1, "w": "وُلد ﷺ في مكة."}, {"q": "من أم النبي ﷺ؟", "o": ["خديجة", "حليمة", "آمنة بنت وهب", "فاطمة"], "a": 2, "w": "أمه آمنة بنت وهب."}, {"q": "من مرضعته ﷺ في بني سعد؟", "o": ["حليمة السعدية", "بركة", "صفية", "ميمونة"], "a": 0, "w": "حليمة السعدية."}, {"q": "من أول زوجات النبي ﷺ؟", "o": ["عائشة", "خديجة بنت خويلد", "حفصة", "زينب"], "a": 1, "w": "خديجة رضي الله عنها."}, {"q": "أين نزل الوحي أول مرة؟", "o": ["غار ثور", "غار حراء", "المسجد الحرام", "عرفات"], "a": 1, "w": "في غار حراء."}, {"q": "ما أول ما نزل من القرآن؟", "o": ["الفاتحة", "أول سورة العلق", "المدثر", "البقرة"], "a": 1, "w": "«اقرأ باسم ربك»."}, {"q": "إلى أين كانت الهجرة؟", "o": ["الحبشة", "الطائف", "المدينة المنورة", "تبوك"], "a": 2, "w": "هاجر ﷺ إلى المدينة."}, {"q": "في أي سنة هجرية كانت غزوة بدر الكبرى؟", "o": ["1هـ", "2هـ", "3هـ", "5هـ"], "a": 1, "w": "في رمضان سنة 2هـ."}, {"q": "في أي سنة كان فتح مكة؟", "o": ["6هـ", "7هـ", "8هـ", "10هـ"], "a": 2, "w": "سنة 8هـ."}, {"q": "أين توفي النبي ﷺ؟", "o": ["مكة", "المدينة المنورة", "الطائف", "تبوك"], "a": 1, "w": "توفي ﷺ بالمدينة سنة 11هـ."}]}, {"id": "quran", "icon": "📖", "title": "أسئلة في القرآن الكريم", "desc": "معلومات قرآنية — 10 أسئلة", "qs": [{"q": "كم عدد سور القرآن الكريم؟", "o": ["110", "112", "114", "116"], "a": 2, "w": "114 سورة."}, {"q": "ما أطول سورة في القرآن؟", "o": ["آل عمران", "البقرة", "النساء", "المائدة"], "a": 1, "w": "سورة البقرة."}, {"q": "كم عدد آيات سورة البقرة؟", "o": ["200", "255", "286", "300"], "a": 2, "w": "286 آية."}, {"q": "ما أقصر سورة في القرآن؟", "o": ["الإخلاص", "الكوثر", "العصر", "النصر"], "a": 1, "w": "الكوثر، 3 آيات."}, {"q": "كم عدد أجزاء القرآن؟", "o": ["20", "25", "30", "40"], "a": 2, "w": "30 جزءًا."}, {"q": "أين آية الكرسي؟", "o": ["آل عمران", "البقرة 255", "الكهف", "يس"], "a": 1, "w": "البقرة، الآية 255."}, {"q": "ما السورة التي لا تبدأ بالبسملة؟", "o": ["الأنفال", "التوبة", "يونس", "هود"], "a": 1, "w": "سورة التوبة."}, {"q": "ما السورة التي ذُكرت فيها البسملة مرتين؟", "o": ["النمل", "القصص", "العنكبوت", "الروم"], "a": 0, "w": "في أولها وفي الآية 30."}, {"q": "ما أول سورة نزلت؟", "o": ["الفاتحة", "العلق", "المدثر", "القلم"], "a": 1, "w": "أول سورة العلق."}, {"q": "ما أطول آية في القرآن؟", "o": ["آية الكرسي", "آية الدَّين في البقرة", "آخر البقرة", "أول الكهف"], "a": 1, "w": "آية الدَّين، البقرة 282."}]}, {"id": "baqarah", "icon": "🐄", "title": "أسئلة في سورة البقرة", "desc": "أطول سور القرآن — 10 أسئلة", "qs": [{"q": "سورة البقرة سورة...", "o": ["مكية", "مدنية", "نزلت في الطائف", "نصفها مكي"], "a": 1, "w": "مدنية، وهي أطول سور القرآن."}, {"q": "لماذا سُميت سورة البقرة؟", "o": ["لكثرة ذكر البقر", "لقصة بقرة بني إسرائيل", "لأنها نزلت في مزرعة", "لاسم رجل"], "a": 1, "w": "قصة البقرة في الآيات 67–73."}, {"q": "في أي سورة فُرض صوم رمضان؟", "o": ["آل عمران", "البقرة", "المائدة", "الأنفال"], "a": 1, "w": "البقرة 183."}, {"q": "إلى أين تحوّلت القبلة في سورة البقرة؟", "o": ["بيت المقدس", "الكعبة", "المدينة", "عرفات"], "a": 1, "w": "إلى المسجد الحرام."}, {"q": "من رفع قواعد البيت مع إبراهيم عليه السلام؟", "o": ["إسحاق", "إسماعيل", "يعقوب", "لوط"], "a": 1, "w": "إسماعيل عليه السلام."}, {"q": "ما أعظم آية في كتاب الله؟", "o": ["آخر البقرة", "آية الكرسي", "أول الكهف", "آية الدَّين"], "a": 1, "w": "آية الكرسي."}, {"q": "ماذا حرّم الله في آخر سورة البقرة؟", "o": ["البيع", "الربا", "التجارة", "الزراعة"], "a": 1, "w": "حرّم الربا وأحل البيع."}, {"q": "كم عدد آيات سورة البقرة؟", "o": ["255", "270", "286", "300"], "a": 2, "w": "286 آية."}, {"q": "ما خواتيم سورة البقرة؟", "o": ["أول آيتين", "آخر آيتين", "آية الكرسي", "آية الدَّين"], "a": 1, "w": "آخر آيتين من البقرة."}, {"q": "من النبي الذي قال لقومه: «إن الله يأمركم أن تذبحوا بقرة»؟", "o": ["عيسى", "موسى", "هارون", "شعيب"], "a": 1, "w": "موسى عليه السلام."}]}, {"id": "prayer", "icon": "🕌", "title": "أسئلة عن الصلاة", "desc": "أحكام وأذكار الصلاة — 10 أسئلة", "qs": [{"q": "كم عدد الصلوات المفروضة في اليوم؟", "o": ["3", "4", "5", "7"], "a": 2, "w": "خمس صلوات."}, {"q": "كم ركعة فرض الفجر؟", "o": ["2", "3", "4", "1"], "a": 0, "w": "ركعتان."}, {"q": "كم ركعة فرض المغرب؟", "o": ["2", "3", "4", "5"], "a": 1, "w": "ثلاث ركعات."}, {"q": "إلى أين نتجه في الصلاة؟", "o": ["المسجد الأقصى", "الكعبة", "الشرق", "المدينة"], "a": 1, "w": "قبلتنا الكعبة."}, {"q": "ما أول ما يُحاسَب عليه العبد يوم القيامة؟", "o": ["الصوم", "الزكاة", "الصلاة", "الحج"], "a": 2, "w": "الصلاة."}, {"q": "كم ركعة صلاة الجمعة؟", "o": ["2", "3", "4", "6"], "a": 0, "w": "ركعتان بعد الخطبة."}, {"q": "ماذا نقول عند الركوع؟", "o": ["سمع الله لمن حمده", "سبحان ربي العظيم", "سبحان ربي الأعلى", "التحيات لله"], "a": 1, "w": "سبحان ربي العظيم."}, {"q": "ماذا نقول عند السجود؟", "o": ["سبحان ربي العظيم", "سبحان ربي الأعلى", "الله أكبر", "آمين"], "a": 1, "w": "سبحان ربي الأعلى."}, {"q": "من الذي يؤذّن للصلاة؟", "o": ["الإمام", "المؤذن", "الخطيب", "المقيم"], "a": 1, "w": "المؤذن."}, {"q": "في أي شهر نصلي التراويح؟", "o": ["شعبان", "رمضان", "شوال", "محرم"], "a": 1, "w": "في رمضان."}]}, {"id": "miracles", "icon": "✨", "title": "أسئلة عن معجزات الأنبياء", "desc": "قصص الأنبياء — 10 أسئلة", "qs": [{"q": "من النبي الذي انشق له البحر؟", "o": ["إبراهيم", "موسى", "عيسى", "يونس"], "a": 1, "w": "موسى عليه السلام."}, {"q": "من النبي الذي تكلم في المهد؟", "o": ["يحيى", "عيسى", "إسماعيل", "إسحاق"], "a": 1, "w": "عيسى عليه السلام."}, {"q": "على من كانت النار بردًا وسلامًا؟", "o": ["نوح", "إبراهيم", "لوط", "هود"], "a": 1, "w": "إبراهيم عليه السلام."}, {"q": "من النبي الذي ابتلعه الحوت؟", "o": ["يونس", "أيوب", "شعيب", "صالح"], "a": 0, "w": "يونس عليه السلام."}, {"q": "ما معجزة صالح عليه السلام لقومه؟", "o": ["العصا", "الناقة", "السفينة", "المائدة"], "a": 1, "w": "ناقة الله."}, {"q": "من النبي الذي صنع السفينة؟", "o": ["نوح", "هود", "إدريس", "يعقوب"], "a": 0, "w": "نوح عليه السلام."}, {"q": "لمن ألان الله الحديد؟", "o": ["سليمان", "داود", "زكريا", "إلياس"], "a": 1, "w": "داود عليه السلام."}, {"q": "من النبي الذي علّمه الله منطق الطير؟", "o": ["يوسف", "سليمان", "موسى", "هارون"], "a": 1, "w": "سليمان عليه السلام."}, {"q": "من النبي الذي فسّر رؤيا الملك في مصر؟", "o": ["يوسف", "يعقوب", "إسماعيل", "شعيب"], "a": 0, "w": "يوسف عليه السلام."}, {"q": "ما رحلة النبي ﷺ الليلية إلى المسجد الأقصى ثم السماء؟", "o": ["الهجرة", "الإسراء والمعراج", "حجة الوداع", "العمرة"], "a": 1, "w": "الإسراء والمعراج."}]}, {"id": "amma", "icon": "🌿", "title": "أسئلة في جزء عمّ", "desc": "من النبأ إلى الناس — 10 أسئلة", "qs": [{"q": "بأي سورة يبدأ جزء عمّ؟", "o": ["النازعات", "النبأ", "عبس", "التكوير"], "a": 1, "w": "سورة النبأ."}, {"q": "ما آخر سورة في المصحف؟", "o": ["الفلق", "الإخلاص", "الناس", "الكافرون"], "a": 2, "w": "سورة الناس."}, {"q": "كم عدد آيات سورة الإخلاص؟", "o": ["3", "4", "5", "6"], "a": 1, "w": "4 آيات."}, {"q": "ما السورتان المسمّاتان بالمعوّذتين؟", "o": ["الفلق والناس", "الإخلاص والفلق", "الكافرون والنصر", "العصر والهمزة"], "a": 0, "w": "الفلق والناس."}, {"q": "من أصحاب الفيل؟", "o": ["قريش", "أبرهة وجيشه", "الروم", "الفرس"], "a": 1, "w": "أبرهة الحبشي وجيشه."}, {"q": "رحلتا قريش في سورة قريش كانتا في...", "o": ["الربيع والخريف", "الشتاء والصيف", "المطر والحر", "الليل والنهار"], "a": 1, "w": "رحلة الشتاء والصيف."}, {"q": "من المستثنَون من الخسر في سورة العصر؟", "o": ["الأغنياء", "الذين آمنوا وعملوا الصالحات وتواصوا بالحق والصبر", "الشعراء", "التجار"], "a": 1, "w": "الآية 3 من العصر."}, {"q": "ما الكوثر؟", "o": ["جبل", "نهر أعطاه الله نبيه ﷺ", "مدينة", "بئر"], "a": 1, "w": "نهر في الجنة."}, {"q": "عن ماذا تتحدث سورة النصر؟", "o": ["الهجرة", "فتح مكة ودخول الناس في دين الله أفواجًا", "بدر", "الأحزاب"], "a": 1, "w": "فتح مكة."}, {"q": "كم عدد سور جزء عمّ؟", "o": ["30", "35", "37", "40"], "a": 2, "w": "37 سورة، من النبأ إلى الناس."}]}, {"id": "kahf", "icon": "🏔️", "title": "أسئلة في سورة الكهف", "desc": "نور ما بين الجمعتين — 10 أسئلة", "qs": [{"q": "ما رقم سورة الكهف في المصحف؟", "o": ["16", "17", "18", "19"], "a": 2, "w": "السورة رقم 18."}, {"q": "كم عدد آيات سورة الكهف؟", "o": ["100", "105", "110", "115"], "a": 2, "w": "110 آيات."}, {"q": "سورة الكهف سورة...", "o": ["مدنية", "مكية", "نزلت في تبوك", "نصفها مدني"], "a": 1, "w": "مكية."}, {"q": "كم لبث أصحاب الكهف نائمين؟", "o": ["100 سنة", "200 سنة", "309 سنين", "500 سنة"], "a": 2, "w": "«ثلاثمائة سنين وازدادوا تسعًا»."}, {"q": "من كان مع أصحاب الكهف عند باب الكهف؟", "o": ["حصانهم", "كلبهم", "جملهم", "قطهم"], "a": 1, "w": "كلبهم باسط ذراعيه بالوصيد."}, {"q": "من النبي الذي تعلّم من الخضر؟", "o": ["إبراهيم", "موسى", "عيسى", "يوسف"], "a": 1, "w": "موسى عليه السلام."}, {"q": "من الملك الذي بنى السد على يأجوج ومأجوج؟", "o": ["سليمان", "ذو القرنين", "فرعون", "النمرود"], "a": 1, "w": "ذو القرنين."}, {"q": "ما قصة الرجلين في سورة الكهف؟", "o": ["صاحبا الجنتين", "أصحاب الأخدود", "أصحاب الفيل", "أصحاب السبت"], "a": 0, "w": "صاحب الجنتين وصاحبه المؤمن."}, {"q": "في أي يوم تُستحب قراءة سورة الكهف؟", "o": ["الاثنين", "الجمعة", "السبت", "الأربعاء"], "a": 1, "w": "يوم الجمعة."}, {"q": "ما أول كلمة في سورة الكهف بعد البسملة؟", "o": ["الحمد", "تبارك", "سبحان", "اقرأ"], "a": 0, "w": "«الحمد لله الذي أنزل على عبده الكتاب»."}]}, {"id": "yusuf", "icon": "⭐", "title": "أسئلة في سورة يوسف", "desc": "أحسن القصص — 10 أسئلة", "qs": [{"q": "ما رقم سورة يوسف؟", "o": ["10", "11", "12", "13"], "a": 2, "w": "السورة رقم 12."}, {"q": "كم عدد آيات سورة يوسف؟", "o": ["100", "105", "111", "120"], "a": 2, "w": "111 آية."}, {"q": "ماذا رأى يوسف في منامه صغيرًا؟", "o": ["الشمس فقط", "أحد عشر كوكبًا والشمس والقمر ساجدين", "نهرًا", "قصرًا"], "a": 1, "w": "الآية 4."}, {"q": "أين ألقى إخوة يوسف يوسف؟", "o": ["في النهر", "في غيابة الجب", "في الصحراء", "في السجن"], "a": 1, "w": "في الجب."}, {"q": "من اشترى يوسف في مصر؟", "o": ["الملك", "العزيز", "فرعون", "هامان"], "a": 1, "w": "عزيز مصر."}, {"q": "لماذا دخل يوسف السجن؟", "o": ["سرقة", "ظلمًا بعد رفضه المعصية", "قتل", "هرب"], "a": 1, "w": "دخل السجن ظلمًا."}, {"q": "ما تفسير رؤيا الملك: سبع بقرات سمان؟", "o": ["سبع سنوات خصب", "سبع مدن", "سبع قبائل", "سبعة أنهار"], "a": 0, "w": "سبع سنوات خصب ثم سبع شداد."}, {"q": "من الأخ الشقيق ليوسف؟", "o": ["يهوذا", "بنيامين", "روبين", "شمعون"], "a": 1, "w": "بنيامين."}, {"q": "بمَ ارتدّ بصر يعقوب عليه السلام؟", "o": ["بالماء", "بقميص يوسف", "بالدواء", "بالدعاء فقط"], "a": 1, "w": "أُلقي القميص على وجهه فارتد بصيرًا."}, {"q": "كيف عامل يوسف إخوته في النهاية؟", "o": ["عاقبهم", "طردهم", "عفا عنهم", "سجنهم"], "a": 2, "w": "«لا تثريب عليكم اليوم»."}]}, {"id": "adhkar", "icon": "🤲", "title": "أسئلة في الأذكار والأخلاق", "desc": "أذكار اليوم والليلة — 10 أسئلة", "qs": [{"q": "ماذا نقول قبل الأكل؟", "o": ["الحمد لله", "بسم الله", "الله أكبر", "سبحان الله"], "a": 1, "w": "بسم الله."}, {"q": "ماذا يقول العاطس؟", "o": ["يرحمك الله", "الحمد لله", "آمين", "استغفر الله"], "a": 1, "w": "الحمد لله."}, {"q": "ما معنى «سبحان الله»؟", "o": ["الله أكبر", "تنزيه الله عن كل نقص", "الحمد لله", "لا إله إلا الله"], "a": 1, "w": "تنزيه الله عن كل عيب ونقص."}, {"q": "ما أفضل الذكر؟", "o": ["سبحان الله", "لا إله إلا الله", "الله أكبر", "حسبنا الله"], "a": 1, "w": "لا إله إلا الله."}, {"q": "متى نقول أذكار الصباح؟", "o": ["بعد العصر", "بعد الفجر", "قبل النوم", "بعد المغرب"], "a": 1, "w": "بعد صلاة الفجر."}, {"q": "متى نقول أذكار المساء؟", "o": ["بعد الفجر", "بعد العصر إلى المغرب", "منتصف الليل", "قبل الفجر"], "a": 1, "w": "في المساء بعد العصر."}, {"q": "ماذا نقول عند دخول المنزل؟", "o": ["بسم الله ولجنا وبسم الله خرجنا", "سبحان الله", "الله أكبر", "لا حول ولا قوة إلا بالله"], "a": 0, "w": "بسم الله ولجنا..."}, {"q": "ما كلمة الاستغفار؟", "o": ["الحمد لله", "أستغفر الله", "سبحان الله", "بارك الله فيك"], "a": 1, "w": "أستغفر الله."}, {"q": "كم مرة نقول سبحان الله والحمد لله والله أكبر بعد الصلاة؟", "o": ["10", "33", "50", "100"], "a": 1, "w": "33 مرة لكل واحدة."}, {"q": "ما الصلاة على النبي ﷺ؟", "o": ["سبحان الله", "اللهم صلِّ وسلم على نبينا محمد", "الحمد لله", "الله أكبر"], "a": 1, "w": "اللهم صلِّ وسلم على نبينا محمد."}]}];
+const AYAT=[["«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»","سورة الرعد — الآية 28"],["«إِنَّ مَعَ الْعُسْرِ يُسْرًا»","سورة الشرح — الآية 6"],["«وَقُل رَّبِّ زِدْنِي عِلْمًا»","سورة طه — الآية 114"],["«إِنَّ اللَّهَ مَعَ الصَّابِرِينَ»","سورة البقرة — الآية 153"],["«ادْعُونِي أَسْتَجِبْ لَكُمْ»","سورة غافر — الآية 60"],["«وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا»","سورة الطلاق — الآية 2"],["«فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ»","سورة البقرة — الآية 186"]];
+const ADHKAR=["سبحان الله وبحمده (100 مرة)","لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير","اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور","رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا","بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (3 مرات)","اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملًا متقبلًا","أستغفر الله وأتوب إليه (100 مرة)","اللهم صلِّ وسلم على نبينا محمد (10 مرات)"];
+let S=JSON.parse(localStorage.getItem('noor-islam-v1')||'{"name":"","age":"","scores":{},"points":0}');
+function save(){localStorage.setItem('noor-islam-v1',JSON.stringify(S))}
+function show(id){['home','quizzes','quiz','adhkar','progress','creative','names','stories','pillars','tracker'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);render()}
+function grade(p){return p>=85?'ممتاز 🏆':p>=70?'جيد جدًا 👏':p>=60?'جيد 👍':p>=50?'مقبول 💪':'ضعيف — حاول مرة أخرى 🌱'}
+function unlocked(i){return i===0||(S.scores[QUIZZES[i-1].id]||0)>=70}
+function saveProfile(){S.name=document.getElementById('pname').value.trim();S.age=document.getElementById('page').value;save();render()}
+function render(){
+ document.getElementById('profileForm').style.display=S.name?'none':'block';
+ document.getElementById('profileView').innerHTML=S.name?`<span class="badge">👤 ${S.name}</span>${S.age?`<span class="badge">🎂 ${S.age} سنة</span>`:''}<span class="badge">⭐ ${S.points} نقطة</span> <button class="ghost" onclick="S.name='';save();render()">تعديل</button>`:'اكتب اسمك وعمرك عشان نتابع تقدمك.';
+ const tiles=[['💛','اختبار سورة غافر',"startQuiz(0)"],['📝','الاختبارات',"show('quizzes')"],['✨','تحديات نور',"show('creative')"],['🌟','أسماء الله الحسنى',"show('names')"],['📚','قصص الأنبياء',"show('stories')"],['🕌','أركان الإسلام والإيمان',"show('pillars')"],['✅','صلاتي وحفظي',"show('tracker')"],['🤲','الأذكار والسبحة',"show('adhkar')"],['🏅','إنجازي وشهادتي',"show('progress')"]];
+ document.getElementById('homeGrid').innerHTML=tiles.map(t=>`<div class="tile" onclick="${t[2]}"><span class="ic">${t[0]}</span>${t[1]}</div>`).join('');
+ const d=new Date();const a=AYAT[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%AYAT.length];
+ document.getElementById('ayah').textContent=a[0];document.getElementById('ayahRef').textContent=a[1];
+ document.getElementById('quizGrid').innerHTML=QUIZZES.map((q,i)=>{const sc=S.scores[q.id];const un=unlocked(i);
+  return `<div class="tile ${un?'':'locked'} ${sc>=70?'done':''}" onclick="${un?`startQuiz(${i})`:''}"><span class="ic">${un?q.icon:'🔒'}</span>${q.title}<br><small>${q.desc}</small>${sc!==undefined?`<br><span class="badge">${sc}% — ${grade(sc)}</span>`:''}</div>`}).join('');
+ document.getElementById('adhkarList').innerHTML=ADHKAR.map(x=>`<p class="big">🤲 ${x}</p>`).join('');
+ const done=QUIZZES.filter(q=>(S.scores[q.id]||0)>=70).length;
+ document.getElementById('progView').innerHTML=`<p class="big">👤 ${S.name||'—'} ${S.age?'— '+S.age+' سنة':''}</p><p>⭐ النقاط: <b>${S.points}</b> &nbsp; 📝 اختبارات مجتازة: <b>${done} من ${QUIZZES.length}</b></p>`+
+ QUIZZES.map(q=>`<p>${q.icon} ${q.title}: <b>${S.scores[q.id]!==undefined?S.scores[q.id]+'% — '+grade(S.scores[q.id]):'لم يُحل بعد'}</b></p>`).join('')+
+ (done===QUIZZES.length?`<div class="card center"><h2>🎓 شهادة إتمام</h2><p class="big">تشهد منصة نور الإسلام بأن<br><b>${S.name}</b><br>قد أتمّ جميع الاختبارات بنجاح 🏆</p><p>مع مستر محمود طارق 💛</p></div>`:'');
 }
-</script>
-</body>
-</html>
+let cur=null,qi=0,score=0,answered=false;
+function startQuiz(i){cur=i;qi=0;score=0;show('quiz');drawQ()}
+function drawQ(){const q=QUIZZES[cur];answered=false;document.getElementById('qResult').innerHTML='';
+ document.getElementById('qTitle').textContent=q.icon+' '+q.title;
+ document.getElementById('qMeta').textContent=`السؤال ${qi+1} من ${q.qs.length} — النقاط حتى الآن: ${score}`;
+ document.getElementById('qBar').style.width=(qi/q.qs.length*100)+'%';
+ document.getElementById('qText').textContent=q.qs[qi].q;document.getElementById('qWhy').textContent='';
+ document.getElementById('qNext').classList.add('hidden');
+ document.getElementById('qOpts').innerHTML=q.qs[qi].o.map((o,j)=>`<button class="opt" onclick="answer(${j},this)">${'أبجد'[j]}) ${o}</button>`).join('');}
+function answer(j,btn){if(answered)return;answered=true;const item=QUIZZES[cur].qs[qi];
+ document.querySelectorAll('.opt').forEach((b,k)=>{if(k===item.a)b.classList.add('right')});
+ if(j===item.a){score++}else{btn.classList.add('wrong')}
+ document.getElementById('qWhy').innerHTML=(j===item.a?'✅ أحسنت! ':'❌ الإجابة الصحيحة مظللة بالأخضر. ')+item.w;
+ document.getElementById('qNext').classList.remove('hidden');
+ document.getElementById('qNext').textContent=qi+1<QUIZZES[cur].qs.length?'التالي ⏭️':'النتيجة 🏁';}
+function nextQ(){qi++;if(qi<QUIZZES[cur].qs.length){drawQ();return}
+ const q=QUIZZES[cur];const pct=Math.round(score/q.qs.length*100);
+ const first=S.scores[q.id]===undefined;const best=Math.max(pct,S.scores[q.id]||0);
+ if(first||pct>(S.scores[q.id]||0)){S.points+=Math.max(0,pct-(S.scores[q.id]||0))}
+ S.scores[q.id]=best;save();
+ document.getElementById('qBar').style.width='100%';document.getElementById('qOpts').innerHTML='';document.getElementById('qText').textContent='';document.getElementById('qWhy').textContent='';document.getElementById('qNext').classList.add('hidden');
+ document.getElementById('qMeta').textContent='';
+ document.getElementById('qResult').innerHTML=`<div class="center"><p style="font-size:54px">${pct>=70?'🏆':'🌱'}</p><p class="big">نتيجتك: <b>${pct}%</b> (${score} من ${q.qs.length})<br>${grade(pct)}</p>
+ <p>${pct>=70?(cur+1<QUIZZES.length?'🔓 فُتح الاختبار التالي!':'🎓 أكملت كل الاختبارات!'):'تحتاج 70% لفتح الاختبار التالي — حاول مرة أخرى 💪'}</p>
+ <button onclick="startQuiz(${cur})">🔁 إعادة</button> <button class="alt" onclick="show('quizzes')">📝 كل الاختبارات</button></div>`;render()}
+let tc=0;function tasbeeh(){tc++;document.getElementById('tCount').textContent=tc;if(tc%33===0&&navigator.vibrate)navigator.vibrate(120)}
+function resetT(){tc=0;document.getElementById('tCount').textContent=0}
+function shareReport(){const done=QUIZZES.filter(q=>(S.scores[q.id]||0)>=70).length;
+ const t=`💛 تقريري من منصة نور الإسلام\nالاسم: ${S.name}\nالنقاط: ${S.points}\nاختبارات مجتازة: ${done} من ${QUIZZES.length}\n`+QUIZZES.map(q=>`${q.title}: ${S.scores[q.id]!==undefined?S.scores[q.id]+'%':'—'}`).join('\n');
+ navigator.clipboard&&navigator.clipboard.writeText(t);alert('اتنسخ التقرير ✅ الصقه في أي مكان');}
+
+// Creative expansion
+S.daily=S.daily||{};S.prayers=S.prayers||{};S.hifz=S.hifz||[];
+const DAILY=['اقرأ سورة الإخلاص 3 مرات وتدبر معناها','صلِّ على النبي ﷺ 20 مرة','اقرأ آية الكرسي بعد صلاة','احفظ اسمًا من أسماء الله ومعناه','ادعُ لوالديك بصدق','اقرأ آخر آيتين من سورة البقرة','استغفر الله 100 مرة'];
+const NAMES=[['الرحمن','واسع الرحمة بكل خلقه'],['الرحيم','المنعم برحمته على المؤمنين'],['الملك','المتصرف في ملكه كيف يشاء'],['القدوس','المنزه عن كل نقص'],['السلام','السالم من كل عيب، ومسلِّم عباده'],['المؤمن','المصدق رسله، المؤمِّن عباده'],['العزيز','الغالب الذي لا يُقهر'],['الجبار','العالي الذي يجبر الكسير'],['الخالق','المبدع لكل شيء'],['البارئ','المنشئ للخلق'],['المصور','المصوّر خلقه كما يشاء'],['الغفار','كثير المغفرة لعباده'],['القهار','الغالب لكل شيء'],['الوهاب','كثير العطاء بلا مقابل'],['الرزاق','المتكفل بأرزاق العباد'],['الفتاح','الذي يفتح أبواب الرحمة والرزق'],['العليم','المحيط علمه بكل شيء'],['السميع','الذي يسمع كل شيء'],['البصير','الذي يرى كل شيء'],['الحكيم','المحكم لخلقه وأمره']];
+const STORIES=[{t:'يونس عليه السلام',b:'ابتلع الحوت يونس عليه السلام، فنادى ربه في الظلمات.',q:'ماذا قال يونس عليه السلام؟',o:['لا إله إلا أنت سبحانك إني كنت من الظالمين','رب اشرح لي صدري','حسبنا الله ونعم الوكيل'],a:0,w:'سورة الأنبياء، الآية 87.'},{t:'إبراهيم عليه السلام',b:'أُلقي إبراهيم عليه السلام في النار فجعلها الله بردًا وسلامًا.',q:'ماذا قال الله للنار؟',o:['كوني نارًا عظيمة','يا نار كوني بردًا وسلامًا على إبراهيم','اخرجي من الأرض'],a:1,w:'سورة الأنبياء، الآية 69.'},{t:'يوسف عليه السلام',b:'عفا يوسف عن إخوته بعد ما فعلوه به.',q:'ماذا قال لهم؟',o:['لا تثريب عليكم اليوم','اذهبوا بعيدًا','سأعاقبكم'],a:0,w:'سورة يوسف، الآية 92.'}];
+let storyI=0;
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function renderCreative(){const d=new Date();const task=DAILY[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%DAILY.length];const done=S.daily[todayKey()];
+ document.getElementById('dailyBox').innerHTML=`<p class="big">🎯 مهمة اليوم: ${task}</p><button ${done?'disabled':''} onclick="doneDaily()">${done?'✅ أنجزتها اليوم':'أنجزتها +10 نقاط'}</button>`;
+ document.getElementById('noorMap').innerHTML=QUIZZES.map((q,i)=>`<span class="stop ${(S.scores[q.id]||0)>=70?'done':''}">${(S.scores[q.id]||0)>=70?'✅':unlocked(i)?q.icon:'🔒'} ${q.title.replace('أسئلة ','')}</span>${i<QUIZZES.length-1?' ➜ ':''}`).join('');}
+function doneDaily(){if(S.daily[todayKey()])return;S.daily[todayKey()]=1;S.points+=10;save();render()}
+let qPool=[],qI=0,qScore=0,qTimer=null,qLeft=60;
+function quickStart(){qPool=QUIZZES.flatMap(q=>q.qs).sort(()=>Math.random()-.5).slice(0,5);qI=0;qScore=0;qLeft=60;clearInterval(qTimer);qTimer=setInterval(()=>{qLeft--;const e=document.getElementById('qTime');if(e)e.textContent=qLeft;if(qLeft<=0)quickEnd()},1000);quickDraw()}
+function quickDraw(){if(qI>=qPool.length)return quickEnd();const item=qPool[qI];document.getElementById('quickBox').innerHTML=`<p>⏱️ <b id="qTime">${qLeft}</b> ثانية — السؤال ${qI+1}/5 — نقاطك ${qScore}</p><p class="big">${item.q}</p>`+item.o.map((o,j)=>`<button class="opt" onclick="quickAns(${j})">${o}</button>`).join('')}
+function quickAns(j){if(j===qPool[qI].a)qScore++;qI++;quickDraw()}
+function quickEnd(){clearInterval(qTimer);S.points+=qScore*2;save();document.getElementById('quickBox').innerHTML=`<p class="big">🏁 نتيجتك ${qScore}/5 — كسبت ${qScore*2} نقطة</p>`;render()}
+function renderNames(){const f=(document.getElementById('nameSearch')?.value||'').trim();document.getElementById('namesGrid').innerHTML=NAMES.filter(n=>!f||n[0].includes(f)).map(n=>`<div class="namecard" onclick="document.getElementById('nameMeaning').textContent='${n[0]}: ${n[1]}'"><b>${n[0]}</b></div>`).join('')}
+function renderStory(){const st=STORIES[storyI];document.getElementById('storyBox').innerHTML=`<h3>${st.t}</h3><p class="big">${st.b}</p><p class="big">${st.q}</p>`+st.o.map((o,j)=>`<button class="opt" onclick="storyAns(${j},this)">${o}</button>`).join('')+`<p id="storyWhy"></p><button class="ghost" onclick="storyI=(storyI+1)%STORIES.length;renderStory()">قصة أخرى ↩️</button>`}
+function storyAns(j,btn){const st=STORIES[storyI];document.querySelectorAll('#storyBox .opt').forEach((b,k)=>{if(k===st.a)b.classList.add('right')});if(j!==st.a)btn.classList.add('wrong');document.getElementById('storyWhy').textContent=(j===st.a?'✅ أحسنت! ':'')+st.w}
+function renderPillars(){const isl=[['الشهادتان','شهادة أن لا إله إلا الله وأن محمدًا رسول الله'],['إقام الصلاة','خمس صلوات في اليوم والليلة'],['إيتاء الزكاة','حق معلوم للفقراء والمحتاجين'],['صوم رمضان','صيام شهر رمضان'],['حج البيت','لمن استطاع إليه سبيلًا']];const im=[['الإيمان بالله','توحيده وعبادته وحده'],['الإيمان بالملائكة','خلق من نور يطيعون الله'],['الإيمان بالكتب','ومنها القرآن الكريم'],['الإيمان بالرسل','آخرهم محمد ﷺ'],['الإيمان باليوم الآخر','البعث والحساب والجزاء'],['الإيمان بالقدر','خيره وشره من الله']];
+ const mk=a=>a.map(x=>`<span class="chip" onclick="document.getElementById('pillarInfo').textContent='${x[0]}: ${x[1]}'">${x[0]}</span>`).join('');
+ document.getElementById('islamPillars').innerHTML=mk(isl);document.getElementById('imanPillars').innerHTML=mk(im)}
+function renderTracker(){const ps=['الفجر','الظهر','العصر','المغرب','العشاء'];const today=S.prayers[todayKey()]||[];
+ document.getElementById('prayerTrack').innerHTML=ps.map(p=>`<span class="chip ${today.includes(p)?'on':''}" onclick="togglePrayer('${p}')">${today.includes(p)?'✅':'⬜'} ${p}</span>`).join('');
+ const sur=['الفاتحة','الإخلاص','الفلق','الناس','الكوثر','العصر','النصر','الكافرون','قريش','الفيل'];
+ document.getElementById('hifzTrack').innerHTML=sur.map(x=>`<span class="chip ${S.hifz.includes(x)?'on':''}" onclick="toggleHifz('${x}')">${S.hifz.includes(x)?'✅':'⬜'} ${x}</span>`).join('');
+ document.getElementById('trackMsg').textContent=`صلوات اليوم: ${today.length}/5 — سور محفوظة: ${S.hifz.length}/${sur.length}`}
+function togglePrayer(p){const k=todayKey();S.prayers[k]=S.prayers[k]||[];const a=S.prayers[k];const i=a.indexOf(p);i>=0?a.splice(i,1):a.push(p);save();renderTracker()}
+function toggleHifz(x){const i=S.hifz.indexOf(x);i>=0?S.hifz.splice(i,1):S.hifz.push(x);save();renderTracker()}
+const _render=render;render=function(){_render();renderCreative();renderNames();renderStory();renderPillars();renderTracker()};
+
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>
