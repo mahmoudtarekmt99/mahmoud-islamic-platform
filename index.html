@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة نور الإسلام — مع مستر محمود طارق</title>
-<meta name="description" content="منصة إسلامية تفاعلية: اختبارات في القرآن والسيرة والصلاة والأذكار، آية اليوم، سبحة إلكترونية، نقاط وشهادة.">
+<meta name="description" content="منصة إسلامية تفاعلية: اختبارات، صحابة، تفسير، أحاديث، قصص أنبياء، خطط حفظ وختم القرآن، تسميع وتسجيل، أذكار وشهادة.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b5d4e">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -17,7 +17,7 @@ header h1{margin:0;font-size:32px}header p{margin:6px 0 0;opacity:.95}
 .tile.done{border-color:#c9a227;background:#fffbe9}
 button{background:#0b5d4e;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:16px;cursor:pointer}
 button.alt{background:#c9a227;color:#12352c}button.ghost{background:#e7f2ec;color:#0b5d4e}
-input{padding:12px;border:2px solid #cfe3d8;border-radius:12px;font-size:16px;width:100%;margin:6px 0}
+input,select,textarea{padding:12px;border:2px solid #cfe3d8;border-radius:12px;font-size:16px;width:100%;margin:6px 0;font-family:inherit;background:#fff}textarea{min-height:110px;line-height:1.8}.detail{background:#f2f8f5;border:2px solid #dcebe3;border-radius:16px;padding:16px;margin:12px 0;line-height:1.9}.muted{color:#5b7a6e}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>*{flex:1}.word{display:inline-block;margin:2px;padding:2px 5px;border-radius:7px;background:#e7f2ec}.word.hiddenWord{color:transparent;background:#cfe3d8;user-select:none}.checkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}.checkitem{background:#f2f8f5;border:2px solid #dcebe3;border-radius:13px;padding:10px;text-align:center;cursor:pointer}.checkitem.on{background:#fff3c4;border-color:#c9a227}audio{width:100%;margin:10px 0}
 .opt{display:block;width:100%;text-align:right;background:#f2f8f5;color:#12352c;border:2px solid #dcebe3;margin:8px 0}
 .opt.right{background:#d9f2e2;border-color:#1a9e5c}.opt.wrong{background:#fde3e3;border-color:#d64545}
 .bar{height:12px;background:#e7f2ec;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#12836b,#c9a227)}
@@ -78,6 +78,48 @@ input{padding:12px;border:2px solid #cfe3d8;border-radius:12px;font-size:16px;wi
 <section id="tracker" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
 <h2>✅ متابعة اليوم والحفظ</h2><h3>صلوات اليوم</h3><div class="chips" id="prayerTrack"></div>
 <h3>📖 حفظي من جزء عمّ</h3><div class="chips" id="hifzTrack"></div><p id="trackMsg"></p></div></section>
+
+<section id="companions" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🌿 الصحابة رضي الله عنهم</h2><p>معلومات مختصرة عن صحابة كرام، واضغط أي اسم لتعرف قصته والدرس منه.</p>
+<input id="compSearch" placeholder="ابحث عن صحابي..." oninput="renderCompanions()"><div class="namegrid" id="compGrid"></div><div class="detail" id="compDetail">اختر صحابيًا من الأعلى 👆</div>
+<h3>📝 أسئلة الصحابة</h3><div id="compQuiz"></div></div></section>
+
+<section id="tafsir" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>📖 التفسير والتدبر</h2><p>معانٍ مبسطة لآيات وسور قصيرة، مع فائدة عملية من كل آية.</p>
+<input id="tafsirSearch" placeholder="ابحث باسم السورة أو كلمة..." oninput="renderTafsir()"><div class="namegrid" id="tafsirGrid"></div><div class="detail" id="tafsirDetail">اختر آية أو سورة من الأعلى 👆</div>
+<h3>📝 أسئلة التفسير</h3><div id="tafsirQuiz"></div></div></section>
+
+<section id="hadith" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>📜 الأحاديث النبوية</h2><p>أحاديث صحيحة مشهورة مع الراوي والمصدر وشرح مبسط وفائدة عملية.</p>
+<input id="hadithSearch" placeholder="ابحث في الأحاديث..." oninput="renderHadith()"><div class="namegrid" id="hadithGrid"></div><div class="detail" id="hadithDetail">اختر حديثًا من الأعلى 👆</div>
+<h3>📝 أسئلة الأحاديث</h3><div id="hadithQuiz"></div></div></section>
+
+<section id="memorization" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🧠 خطط حفظ القرآن</h2><p>اختر هدفك وعدد الأيام، وسنحسب لك المقدار اليومي وخطة مراجعة بسيطة.</p>
+<div class="row"><label>الهدف<select id="memGoal" onchange="saveMemPlan()"><option value="amma">جزء عمّ</option><option value="juz5">5 أجزاء</option><option value="juz10">10 أجزاء</option><option value="full">القرآن كاملًا</option></select></label>
+<label>عدد الأيام<input id="memDays" type="number" min="7" max="1095" value="90" onchange="saveMemPlan()"></label></div>
+<div class="detail" id="memPlanBox"></div><h3>✅ متابعة الإنجاز</h3><div class="checkgrid" id="memCheckGrid"></div><p id="memProgress"></p>
+<div class="detail"><b>طريقة الحفظ:</b> اسمع المقطع، اقرأه من المصحف 5 مرات، احفظ آية آية، سمّع غيبًا، ثم راجع حفظ الأمس قبل الجديد. اجعل يومًا كل أسبوع للمراجعة فقط.</div></div></section>
+
+<section id="khatm" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🏁 ختم القرآن الكريم</h2><p>اختر مدة الختمة، وتابع الأجزاء جزءًا جزءًا حتى تختم بإذن الله.</p>
+<div class="chips" id="khatmDays"></div><div class="detail" id="khatmBox"></div>
+<div class="bar"><i id="khatmBar" style="width:0%"></i></div><p id="khatmProgress"></p>
+<h3>📚 أجزاء الختمة</h3><div class="checkgrid" id="khatmGrid"></div>
+<p><button class="ghost" onclick="resetKhatm()">🔁 بدء ختمة جديدة</button></p></div></section>
+
+<section id="recitation" class="hidden"><div class="card"><button class="ghost" onclick="show('home')">🏠 الرئيسية</button>
+<h2>🎙️ التسميع</h2><p>اختر سورة، أخفِ الكلمات وسمّع من حفظك، ثم اكشف كلمة كلمة أو سجّل صوتك واسمعه.</p>
+<label>السورة<select id="recSurah" onchange="initRecitation()"></select></label>
+<div class="detail center"><p class="big" id="recText"></p></div>
+<p class="row"><button onclick="revealRecWord()">👁️ اكشف كلمة</button><button class="alt" onclick="revealRecAll()">📖 إظهار الكل</button><button class="ghost" onclick="hideRecAll()">🙈 إخفاء الكل</button></p>
+<h3>✍️ اكتب من حفظك</h3><textarea id="recTyped" placeholder="اكتب السورة هنا من حفظك..."></textarea>
+<p><button onclick="checkRecTyped()">✅ صحح لي</button></p><p class="big" id="recCheck"></p>
+<h3>🎤 سجّل تسميعك</h3><p class="muted">التسجيل يبقى على جهازك ولا يُرفع لأي مكان.</p>
+<p class="row"><button id="recStartBtn" onclick="startRecAudio()">⏺️ ابدأ التسجيل</button><button class="alt" id="recStopBtn" onclick="stopRecAudio()" disabled>⏹️ إيقاف</button></p>
+<audio id="recAudio" controls class="hidden"></audio><p id="recAudioMsg"></p><p id="recDownload"></p>
+<h3>⭐ قيّم تسميعك</h3><p class="row"><button onclick="gradeRecitation('ممتاز')">🏆 ممتاز</button><button class="alt" onclick="gradeRecitation('جيد')">👏 جيد</button><button class="ghost" onclick="gradeRecitation('يحتاج مراجعة')">🌱 يحتاج مراجعة</button></p><p id="recGrade"></p></div></section>
+
 <section id="progress" class="hidden"><div class="card"><button class="ghost noprint" onclick="show('home')">🏠 الرئيسية</button>
 <h2>🏅 إنجازي</h2><div id="progView"></div>
 <p class="noprint"><button onclick="window.print()">🎓 طباعة الشهادة / التقرير</button>
@@ -90,14 +132,14 @@ const AYAT=[["«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُ�
 const ADHKAR=["سبحان الله وبحمده (100 مرة)","لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير","اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور","رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا","بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (3 مرات)","اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملًا متقبلًا","أستغفر الله وأتوب إليه (100 مرة)","اللهم صلِّ وسلم على نبينا محمد (10 مرات)"];
 let S=JSON.parse(localStorage.getItem('noor-islam-v1')||'{"name":"","age":"","scores":{},"points":0}');
 function save(){localStorage.setItem('noor-islam-v1',JSON.stringify(S))}
-function show(id){['home','quizzes','quiz','adhkar','progress','creative','names','stories','pillars','tracker'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);render()}
+function show(id){['home','quizzes','quiz','adhkar','progress','creative','names','stories','pillars','tracker','companions','tafsir','hadith','memorization','khatm','recitation'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);render()}
 function grade(p){return p>=85?'ممتاز 🏆':p>=70?'جيد جدًا 👏':p>=60?'جيد 👍':p>=50?'مقبول 💪':'ضعيف — حاول مرة أخرى 🌱'}
 function unlocked(i){return i===0||(S.scores[QUIZZES[i-1].id]||0)>=70}
 function saveProfile(){S.name=document.getElementById('pname').value.trim();S.age=document.getElementById('page').value;save();render()}
 function render(){
  document.getElementById('profileForm').style.display=S.name?'none':'block';
  document.getElementById('profileView').innerHTML=S.name?`<span class="badge">👤 ${S.name}</span>${S.age?`<span class="badge">🎂 ${S.age} سنة</span>`:''}<span class="badge">⭐ ${S.points} نقطة</span> <button class="ghost" onclick="S.name='';save();render()">تعديل</button>`:'اكتب اسمك وعمرك عشان نتابع تقدمك.';
- const tiles=[['💛','اختبار سورة غافر',"startQuiz(0)"],['📝','الاختبارات',"show('quizzes')"],['✨','تحديات نور',"show('creative')"],['🌟','أسماء الله الحسنى',"show('names')"],['📚','قصص الأنبياء',"show('stories')"],['🕌','أركان الإسلام والإيمان',"show('pillars')"],['✅','صلاتي وحفظي',"show('tracker')"],['🤲','الأذكار والسبحة',"show('adhkar')"],['🏅','إنجازي وشهادتي',"show('progress')"]];
+ const tiles=[['💛','اختبار سورة غافر',"startQuiz(0)"],['📝','الاختبارات',"show('quizzes')"],['🌿','الصحابة',"show('companions')"],['📖','التفسير والتدبر',"show('tafsir')"],['📜','الأحاديث',"show('hadith')"],['📚','قصص الأنبياء',"show('stories')"],['🧠','خطط الحفظ',"show('memorization')"],['🏁','ختم القرآن',"show('khatm')"],['🎙️','التسميع',"show('recitation')"],['✨','تحديات نور',"show('creative')"],['🌟','أسماء الله الحسنى',"show('names')"],['🕌','أركان الإسلام والإيمان',"show('pillars')"],['✅','صلاتي وحفظي',"show('tracker')"],['🤲','الأذكار والسبحة',"show('adhkar')"],['🏅','إنجازي وشهادتي',"show('progress')"]];
  document.getElementById('homeGrid').innerHTML=tiles.map(t=>`<div class="tile" onclick="${t[2]}"><span class="ic">${t[0]}</span>${t[1]}</div>`).join('');
  const d=new Date();const a=AYAT[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%AYAT.length];
  document.getElementById('ayah').textContent=a[0];document.getElementById('ayahRef').textContent=a[1];
@@ -144,7 +186,7 @@ function shareReport(){const done=QUIZZES.filter(q=>(S.scores[q.id]||0)>=70).len
 S.daily=S.daily||{};S.prayers=S.prayers||{};S.hifz=S.hifz||[];
 const DAILY=['اقرأ سورة الإخلاص 3 مرات وتدبر معناها','صلِّ على النبي ﷺ 20 مرة','اقرأ آية الكرسي بعد صلاة','احفظ اسمًا من أسماء الله ومعناه','ادعُ لوالديك بصدق','اقرأ آخر آيتين من سورة البقرة','استغفر الله 100 مرة'];
 const NAMES=[['الرحمن','واسع الرحمة بكل خلقه'],['الرحيم','المنعم برحمته على المؤمنين'],['الملك','المتصرف في ملكه كيف يشاء'],['القدوس','المنزه عن كل نقص'],['السلام','السالم من كل عيب، ومسلِّم عباده'],['المؤمن','المصدق رسله، المؤمِّن عباده'],['العزيز','الغالب الذي لا يُقهر'],['الجبار','العالي الذي يجبر الكسير'],['الخالق','المبدع لكل شيء'],['البارئ','المنشئ للخلق'],['المصور','المصوّر خلقه كما يشاء'],['الغفار','كثير المغفرة لعباده'],['القهار','الغالب لكل شيء'],['الوهاب','كثير العطاء بلا مقابل'],['الرزاق','المتكفل بأرزاق العباد'],['الفتاح','الذي يفتح أبواب الرحمة والرزق'],['العليم','المحيط علمه بكل شيء'],['السميع','الذي يسمع كل شيء'],['البصير','الذي يرى كل شيء'],['الحكيم','المحكم لخلقه وأمره']];
-const STORIES=[{t:'يونس عليه السلام',b:'ابتلع الحوت يونس عليه السلام، فنادى ربه في الظلمات.',q:'ماذا قال يونس عليه السلام؟',o:['لا إله إلا أنت سبحانك إني كنت من الظالمين','رب اشرح لي صدري','حسبنا الله ونعم الوكيل'],a:0,w:'سورة الأنبياء، الآية 87.'},{t:'إبراهيم عليه السلام',b:'أُلقي إبراهيم عليه السلام في النار فجعلها الله بردًا وسلامًا.',q:'ماذا قال الله للنار؟',o:['كوني نارًا عظيمة','يا نار كوني بردًا وسلامًا على إبراهيم','اخرجي من الأرض'],a:1,w:'سورة الأنبياء، الآية 69.'},{t:'يوسف عليه السلام',b:'عفا يوسف عن إخوته بعد ما فعلوه به.',q:'ماذا قال لهم؟',o:['لا تثريب عليكم اليوم','اذهبوا بعيدًا','سأعاقبكم'],a:0,w:'سورة يوسف، الآية 92.'}];
+const STORIES=[{t:'نوح عليه السلام',b:'دعا نوح عليه السلام قومه إلى عبادة الله زمنًا طويلًا، وصنع السفينة بأمر الله فنجا المؤمنون.',q:'ماذا صنع نوح عليه السلام؟',o:['سفينة','سدًا','قصرًا'],a:0,w:'سورة هود، الآية 37.'},{t:'إبراهيم عليه السلام',b:'أُلقي إبراهيم عليه السلام في النار فجعلها الله بردًا وسلامًا، وكان مثالًا في التوحيد والثبات.',q:'ماذا قال الله للنار؟',o:['كوني نارًا عظيمة','يا نار كوني بردًا وسلامًا على إبراهيم','اخرجي من الأرض'],a:1,w:'سورة الأنبياء، الآية 69.'},{t:'يوسف عليه السلام',b:'صبر يوسف على الجب والسجن، ثم عفا عن إخوته بعد ما فعلوه به.',q:'ماذا قال لهم؟',o:['لا تثريب عليكم اليوم','اذهبوا بعيدًا','سأعاقبكم'],a:0,w:'سورة يوسف، الآية 92.'},{t:'موسى عليه السلام',b:'أرسل الله موسى إلى فرعون، ونجّاه وقومه حين انشق البحر بإذن الله.',q:'ما المعجزة عند البحر؟',o:['انشق البحر','نزل المطر','توقف النيل'],a:0,w:'سورة الشعراء، الآية 63.'},{t:'يونس عليه السلام',b:'ابتلع الحوت يونس عليه السلام، فنادى ربه في الظلمات فنجّاه الله.',q:'ماذا قال يونس عليه السلام؟',o:['لا إله إلا أنت سبحانك إني كنت من الظالمين','رب اشرح لي صدري','حسبنا الله ونعم الوكيل'],a:0,w:'سورة الأنبياء، الآية 87.'},{t:'أيوب عليه السلام',b:'ابتُلي أيوب عليه السلام في صحته وماله فصبر، فكشف الله ضرّه وآتاه أهله ومثلهم معهم رحمة.',q:'بمَ اشتهر أيوب عليه السلام؟',o:['الصبر','الملك','التجارة'],a:0,w:'سورة ص، الآية 44.'},{t:'داود عليه السلام',b:'آتى الله داود الملك والحكمة، وألان له الحديد، وكان يسبّح معه الجبال والطير.',q:'ماذا ألان الله لداود؟',o:['الخشب','الحديد','الحجر'],a:1,w:'سورة سبأ، الآية 10.'},{t:'سليمان عليه السلام',b:'علّم الله سليمان منطق الطير، وسخّر له الريح والجن، فشكر نعمة الله عليه.',q:'ماذا تعلّم سليمان؟',o:['منطق الطير','صناعة السفن','الزراعة'],a:0,w:'سورة النمل، الآية 16.'},{t:'عيسى عليه السلام',b:'وُلد عيسى عليه السلام من مريم عليها السلام بمعجزة، وتكلم في المهد ودعا إلى عبادة الله وحده.',q:'متى تكلم عيسى عليه السلام؟',o:['في المهد','بعد الأربعين','في السجن'],a:0,w:'سورة مريم، الآية 30.'},{t:'محمد ﷺ',b:'أرسل الله محمدًا ﷺ رحمة للعالمين، فدعا إلى التوحيد والرحمة والأخلاق، وهو خاتم الأنبياء.',q:'بمَ وصف الله رسالة النبي ﷺ؟',o:['رحمة للعالمين','ملكًا عظيمًا','تاجرًا غنيًا'],a:0,w:'سورة الأنبياء، الآية 107.'}];
 let storyI=0;
 function todayKey(){return new Date().toISOString().slice(0,10)}
 function renderCreative(){const d=new Date();const task=DAILY[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%DAILY.length];const done=S.daily[todayKey()];
@@ -169,7 +211,91 @@ function renderTracker(){const ps=['الفجر','الظهر','العصر','ال�
  document.getElementById('trackMsg').textContent=`صلوات اليوم: ${today.length}/5 — سور محفوظة: ${S.hifz.length}/${sur.length}`}
 function togglePrayer(p){const k=todayKey();S.prayers[k]=S.prayers[k]||[];const a=S.prayers[k];const i=a.indexOf(p);i>=0?a.splice(i,1):a.push(p);save();renderTracker()}
 function toggleHifz(x){const i=S.hifz.indexOf(x);i>=0?S.hifz.splice(i,1):S.hifz.push(x);save();renderTracker()}
-const _render=render;render=function(){_render();renderCreative();renderNames();renderStory();renderPillars();renderTracker()};
+
+// Companions, tafsir, hadith, memorization, khatm and recitation
+S.miniDone=S.miniDone||{};S.memPlan=S.memPlan||{goal:'amma',days:90};S.memDone=S.memDone||{};S.khatm=S.khatm||{days:30,done:[],start:todayKey()};S.tasmee=S.tasmee||{};
+const COMPANIONS=[
+{n:'أبو بكر الصديق',t:'أول الخلفاء الراشدين',b:'أول من آمن من الرجال، ورفيق النبي ﷺ في الهجرة وصاحبه في الغار. جمع القرآن بعد وفاة النبي ﷺ وحافظ على وحدة المسلمين.',l:'الدرس: الصدق والثبات وصحبة الصالحين.'},
+{n:'عمر بن الخطاب',t:'الفاروق، ثاني الخلفاء',b:'اشتهر بالعدل والقوة في الحق، وفي عهده اتسعت الدولة الإسلامية ونُظمت الدواوين والتاريخ الهجري.',l:'الدرس: العدل وتحمل المسؤولية.'},
+{n:'عثمان بن عفان',t:'ذو النورين، ثالث الخلفاء',b:'تزوج ابنتي النبي ﷺ رقية وأم كلثوم، وجهّز جيش العسرة، وجمع الناس على مصحف واحد.',l:'الدرس: الحياء والكرم وخدمة القرآن.'},
+{n:'علي بن أبي طالب',t:'رابع الخلفاء الراشدين',b:'ابن عم النبي ﷺ وزوج فاطمة رضي الله عنها، من أوائل المسلمين، عُرف بالشجاعة والعلم والفصاحة.',l:'الدرس: الشجاعة مع العلم والحكمة.'},
+{n:'خديجة بنت خويلد',t:'أول من آمن بالنبي ﷺ',b:'زوجة النبي ﷺ الأولى، آمنت به وصدّقته وواسته بمالها ونفسها في بداية الدعوة.',l:'الدرس: الوفاء والدعم وقت الشدة.'},
+{n:'عائشة بنت أبي بكر',t:'أم المؤمنين',b:'من أعلم نساء الأمة، روت أحاديث كثيرة عن النبي ﷺ وعلّمت الصحابة والتابعين.',l:'الدرس: طلب العلم وتعليمه للناس.'},
+{n:'بلال بن رباح',t:'مؤذن النبي ﷺ',b:'صبر على التعذيب في مكة وهو يقول: أحدٌ أحد، ثم صار مؤذن رسول الله ﷺ في المدينة.',l:'الدرس: الصبر والثبات على الحق.'},
+{n:'حمزة بن عبد المطلب',t:'سيد الشهداء',b:'عم النبي ﷺ وأخوه من الرضاعة، نصر الإسلام بشجاعته واستشهد في غزوة أحد.',l:'الدرس: نصرة الحق والتضحية.'},
+{n:'سلمان الفارسي',t:'الباحث عن الحقيقة',b:'رحل من بلاد فارس باحثًا عن الدين الحق حتى وصل إلى النبي ﷺ، وأشار بحفر الخندق في غزوة الأحزاب.',l:'الدرس: لا تتوقف عن طلب الحق.'},
+{n:'زيد بن حارثة',t:'حبّ رسول الله ﷺ',b:'الصحابي الوحيد الذي ذُكر اسمه صريحًا في القرآن، وكان من أوائل المسلمين وقائدًا في مؤتة.',l:'الدرس: الإخلاص وحسن الطاعة.'}];
+const TAFSIR=[
+{n:'سورة الفاتحة',a:'﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾',b:'الثناء الكامل لله، فهو رب كل الخلق ومدبر أمورهم. وفي السورة نطلب الهداية إلى الصراط المستقيم.',l:'الفائدة: ابدأ يومك بحمد الله واطلب الهداية دائمًا.'},
+{n:'آية الكرسي — البقرة 255',a:'﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ﴾',b:'الله وحده المستحق للعبادة، كامل الحياة، قائم على تدبير خلقه، لا يأخذه نوم ولا تعب، وله ما في السماوات والأرض.',l:'الفائدة: اقرأها بعد كل صلاة وقبل النوم.'},
+{n:'سورة الإخلاص',a:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ﴾',b:'الله واحد لا شريك له، يُقصد في الحوائج، لم يلد ولم يولد وليس له مثيل. وتعدل ثلث القرآن في الأجر.',l:'الفائدة: أخلص عبادتك لله وحده.'},
+{n:'سورة العصر',a:'﴿وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ﴾',b:'أقسم الله بالوقت أن الإنسان في خسارة إلا من آمن وعمل صالحًا وتواصى بالحق والصبر.',l:'الفائدة: حافظ على وقتك واصحب من يذكّرك بالحق.'},
+{n:'سورة الكوثر',a:'﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ﴾',b:'أعطى الله نبيه ﷺ الخير الكثير ونهر الكوثر، فأمره بالصلاة والذبح شكرًا لله وحده.',l:'الفائدة: قابل نعم الله بالشكر والعبادة.'},
+{n:'سورة الشرح',a:'﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾',b:'مع كل ضيق وشدة يأتي فرج وتيسير من الله، فلا ييأس المؤمن ولا يترك العمل والدعاء.',l:'الفائدة: اصبر، فالفرج قريب بإذن الله.'},
+{n:'سورة غافر — الآية 60',a:'﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ﴾',b:'يأمر الله عباده أن يدعوه وحده ويعدهم بالإجابة، فالدعاء عبادة وقرب من الله.',l:'الفائدة: ادعُ الله في كل حال ولا تستكبر عن الدعاء.'},
+{n:'سورة البقرة — الآية 286',a:'﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾',b:'لا يكلف الله أحدًا فوق طاقته، ولكل إنسان ما كسب من خير أو شر، وفي آخر الآية دعاء بطلب العفو والرحمة.',l:'الفائدة: افعل ما تستطيع واسأل الله العون والعفو.'}];
+const HADITH=[
+{n:'إنما الأعمال بالنيات',h:'«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»',s:'رواه عمر بن الخطاب — متفق عليه',b:'قبول العمل وأجره مرتبطان بنية صاحبه؛ فاجعل نيتك لله في العبادة والدراسة والعمل.',l:'الفائدة: صحح نيتك قبل كل عمل.'},
+{n:'الطهور شطر الإيمان',h:'«الطُّهُورُ شَطْرُ الإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ»',s:'رواه أبو مالك الأشعري — رواه مسلم',b:'النظافة والطهارة جزء عظيم من الإيمان، وذكر الله وحمده أجره عظيم في الميزان.',l:'الفائدة: حافظ على وضوئك ونظافتك واذكر الله.'},
+{n:'خيركم من تعلم القرآن',h:'«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»',s:'رواه عثمان بن عفان — رواه البخاري',b:'أفضل الناس من يتعلم القرآن قراءة وفهمًا وعملًا، ثم يعلمه غيره.',l:'الفائدة: تعلم آية وعلّمها لغيرك.'},
+{n:'يسّروا ولا تعسّروا',h:'«يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا»',s:'رواه أنس بن مالك — متفق عليه',b:'علّم الناس بالرفق والتبشير، ولا تجعل الدين ثقيلًا عليهم بالتشدد أو الغلظة.',l:'الفائدة: كن لينًا عند التعليم والنصح.'},
+{n:'الدين النصيحة',h:'«الدِّينُ النَّصِيحَةُ»',s:'رواه تميم الداري — رواه مسلم',b:'النصيحة الصادقة لله وكتابه ورسوله وللمسلمين من أساس الدين، وتكون برفق وحكمة.',l:'الفائدة: انصح بحب ولا تفضح.'},
+{n:'حب الخير للآخرين',h:'«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»',s:'رواه أنس بن مالك — متفق عليه',b:'كمال الإيمان أن تتمنى لغيرك الخير كما تتمناه لنفسك، وتترك الحسد والأنانية.',l:'الفائدة: ادعُ لغيرك وشاركه الخير.'},
+{n:'المؤمن القوي',h:'«الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ»',s:'رواه أبو هريرة — رواه مسلم',b:'القوة في الإيمان والعلم والعمل والبدن محبوبة إذا استُعملت في طاعة الله ونفع الناس.',l:'الفائدة: قوِّ إيمانك وعلمك وجسمك.'},
+{n:'الكلمة الطيبة صدقة',h:'«وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»',s:'رواه أبو هريرة — متفق عليه',b:'الكلام الحسن الذي يجبر الخاطر وينفع الناس صدقة يؤجر عليها المسلم.',l:'الفائدة: قل خيرًا أو اصمت.'}];
+const MINI_QUIZZES={
+compQuiz:[{q:'من رفيق النبي ﷺ في الهجرة وصاحبه في الغار؟',o:['عمر بن الخطاب','أبو بكر الصديق','عثمان بن عفان'],a:1,w:'أبو بكر الصديق رضي الله عنه.'},{q:'من الصحابي الملقب بذي النورين؟',o:['علي بن أبي طالب','حمزة','عثمان بن عفان'],a:2,w:'عثمان بن عفان رضي الله عنه.'},{q:'من أول مؤذن في الإسلام؟',o:['بلال بن رباح','زيد بن حارثة','سلمان الفارسي'],a:0,w:'بلال بن رباح رضي الله عنه.'},{q:'من الصحابي الوحيد المذكور اسمه صريحًا في القرآن؟',o:['أبو بكر','زيد بن حارثة','عمر'],a:1,w:'زيد بن حارثة رضي الله عنه.'},{q:'من أشار بحفر الخندق؟',o:['سلمان الفارسي','حمزة','بلال'],a:0,w:'سلمان الفارسي رضي الله عنه.'}],
+tafsirQuiz:[{q:'ما معنى «الصمد» في سورة الإخلاص؟',o:['الذي يُقصد في الحوائج','الذي ينام','الذي له ولد'],a:0,w:'الله الصمد: السيد الذي يُقصد في الحوائج.'},{q:'من المستثنى من الخسر في سورة العصر؟',o:['الأغنياء فقط','من آمن وعمل صالحًا وتواصى بالحق والصبر','الشعراء'],a:1,w:'هذا نص الآية الثالثة من العصر.'},{q:'أين توجد آية الكرسي؟',o:['سورة الكهف','سورة البقرة 255','سورة يس'],a:1,w:'في سورة البقرة، الآية 255.'},{q:'ماذا وعد الله في سورة غافر الآية 60؟',o:['ادعوني أستجب لكم','لا تدعوا أبدًا','الدعاء للأنبياء فقط'],a:0,w:'«ادعوني أستجب لكم».'},{q:'ما معنى «لا يكلف الله نفسًا إلا وسعها»؟',o:['يكلفها فوق طاقتها','لا يكلفها فوق طاقتها','لا تكليف أصلًا'],a:1,w:'رحمة الله بعباده.'}],
+hadithQuiz:[{q:'ما أساس قبول العمل في الحديث؟',o:['النية','المال','الشهرة'],a:0,w:'«إنما الأعمال بالنيات».'},{q:'من خير الناس في الحديث؟',o:['من تعلم القرآن وعلمه','الأغنى','الأقوى فقط'],a:0,w:'رواه البخاري.'},{q:'ما معنى «يسّروا ولا تعسّروا»؟',o:['علّموا برفق','شدّدوا على الناس','اتركوا التعليم'],a:0,w:'الرفق في الدعوة والتعليم.'},{q:'الكلمة الطيبة في الحديث...',o:['صدقة','لا أجر لها','مكروهة'],a:0,w:'«والكلمة الطيبة صدقة».'},{q:'متى يكمل إيمان المسلم في حديث أنس؟',o:['إذا أحب لأخيه ما يحب لنفسه','إذا اغتنى','إذا سافر'],a:0,w:'متفق عليه.'}]};
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderCompanions(){const el=document.getElementById('compGrid');if(!el)return;const f=(document.getElementById('compSearch')?.value||'').trim();el.innerHTML=COMPANIONS.map((x,i)=>({x,i})).filter(o=>!f||o.x.n.includes(f)||o.x.t.includes(f)).map(o=>`<div class="namecard" onclick="showCompanion(${o.i})"><b>${o.x.n}</b><br><small>${o.x.t}</small></div>`).join('')||'<p>لا توجد نتائج.</p>'}
+function showCompanion(i){const x=COMPANIONS[i];document.getElementById('compDetail').innerHTML=`<h3>🌿 ${x.n} رضي الله عنه</h3><p><b>${x.t}</b></p><p>${x.b}</p><p><b>${x.l}</b></p>`}
+function renderTafsir(){const el=document.getElementById('tafsirGrid');if(!el)return;const f=(document.getElementById('tafsirSearch')?.value||'').trim();el.innerHTML=TAFSIR.map((x,i)=>({x,i})).filter(o=>!f||o.x.n.includes(f)||o.x.a.includes(f)||o.x.b.includes(f)).map(o=>`<div class="namecard" onclick="showTafsir(${o.i})"><b>📖 ${o.x.n}</b></div>`).join('')||'<p>لا توجد نتائج.</p>'}
+function showTafsir(i){const x=TAFSIR[i];document.getElementById('tafsirDetail').innerHTML=`<h3>${x.n}</h3><p class="big">${x.a}</p><p><b>المعنى المبسط:</b> ${x.b}</p><p><b>${x.l}</b></p>`}
+function renderHadith(){const el=document.getElementById('hadithGrid');if(!el)return;const f=(document.getElementById('hadithSearch')?.value||'').trim();el.innerHTML=HADITH.map((x,i)=>({x,i})).filter(o=>!f||o.x.n.includes(f)||o.x.h.includes(f)||o.x.b.includes(f)).map(o=>`<div class="namecard" onclick="showHadith(${o.i})"><b>📜 ${o.x.n}</b></div>`).join('')||'<p>لا توجد نتائج.</p>'}
+function showHadith(i){const x=HADITH[i];document.getElementById('hadithDetail').innerHTML=`<h3>${x.n}</h3><p class="big">${x.h}</p><p class="muted">${x.s}</p><p><b>الشرح المبسط:</b> ${x.b}</p><p><b>${x.l}</b></p>`}
+const miniState={};
+function drawMiniQuiz(id){const box=document.getElementById(id);if(!box||box.dataset.ready)return;box.dataset.ready='1';miniState[id]={i:0,score:0};drawMiniQ(id)}
+function drawMiniQ(id){const st=miniState[id],qs=MINI_QUIZZES[id],box=document.getElementById(id);if(st.i>=qs.length){box.innerHTML=`<div class="detail center"><p class="big">🏁 نتيجتك ${st.score}/${qs.length}</p><button onclick="delete document.getElementById('${id}').dataset.ready;drawMiniQuiz('${id}')">🔁 إعادة الأسئلة</button></div>`;return}const q=qs[st.i];delete box.dataset.done;box.innerHTML=`<p>السؤال ${st.i+1} من ${qs.length} — نقاطك ${st.score}</p><p class="big">${q.q}</p>`+q.o.map((o,j)=>`<button class="opt" onclick="ansMiniQ('${id}',${j},this)">${o}</button>`).join('')+`<p id="${id}Why"></p>`}
+function ansMiniQ(id,j,btn){const st=miniState[id],q=MINI_QUIZZES[id][st.i];if(btn.parentElement.dataset.done)return;btn.parentElement.dataset.done='1';btn.parentElement.querySelectorAll('.opt').forEach((b,k)=>{if(k===q.a)b.classList.add('right')});const key=id+'-'+st.i;if(j===q.a){st.score++;if(!S.miniDone[key]){S.miniDone[key]=1;S.points+=2;save()}}else btn.classList.add('wrong');document.getElementById(id+'Why').innerHTML=(j===q.a?'✅ أحسنت! +2 نقطة. ':'❌ الإجابة الصحيحة بالأخضر. ')+q.w+` <button onclick="miniState['${id}'].i++;drawMiniQ('${id}')">التالي ⏭️</button>`}
+const MEM_GOALS={amma:{name:'جزء عمّ',pages:23,units:['النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس']},juz5:{name:'5 أجزاء',pages:101,units:Array.from({length:5},(_,i)=>'الجزء '+(i+1))},juz10:{name:'10 أجزاء',pages:201,units:Array.from({length:10},(_,i)=>'الجزء '+(i+1))},full:{name:'القرآن كاملًا',pages:604,units:Array.from({length:30},(_,i)=>'الجزء '+(i+1))}};
+function saveMemPlan(){S.memPlan={goal:document.getElementById('memGoal').value,days:Math.max(7,Math.min(1095,+document.getElementById('memDays').value||90))};save();renderMemorization()}
+function renderMemorization(){const g=document.getElementById('memGoal');if(!g)return;g.value=S.memPlan.goal;document.getElementById('memDays').value=S.memPlan.days;const goal=MEM_GOALS[S.memPlan.goal],days=S.memPlan.days,pages=goal.pages/days,lines=Math.max(1,Math.round(pages*15)),done=S.memDone[S.memPlan.goal]||[];const finish=new Date(Date.now()+days*86400000).toLocaleDateString('ar-EG');
+document.getElementById('memPlanBox').innerHTML=`<p class="big">🎯 هدفك: <b>${goal.name}</b> في <b>${days} يومًا</b></p><p>المقدار اليومي تقريبًا: <b>${pages<1?lines+' سطرًا':pages.toFixed(1)+' صفحة'}</b> (${lines} سطرًا من المصحف).</p><p>قسّمه جلستين: حفظ جديد صباحًا، ومراجعة وتسميع مساءً. ويوم كل أسبوع للمراجعة فقط.</p><p>📅 تاريخ الإتمام المتوقع: <b>${finish}</b></p>`;
+document.getElementById('memCheckGrid').innerHTML=goal.units.map((u,i)=>`<div class="checkitem ${done.includes(i)?'on':''}" onclick="toggleMemUnit(${i})">${done.includes(i)?'✅':'⬜'} ${u}</div>`).join('');
+document.getElementById('memProgress').textContent=`أنجزت ${done.length} من ${goal.units.length} (${Math.round(done.length/goal.units.length*100)}%)`}
+function toggleMemUnit(i){const k=S.memPlan.goal;S.memDone[k]=S.memDone[k]||[];const a=S.memDone[k],j=a.indexOf(i);j>=0?a.splice(j,1):a.push(i);save();renderMemorization()}
+function renderKhatm(){const box=document.getElementById('khatmDays');if(!box)return;box.innerHTML=[30,60,90].map(d=>`<span class="chip ${S.khatm.days===d?'on':''}" onclick="setKhatmDays(${d})">${d} يومًا</span>`).join('');const pages=604/S.khatm.days,done=S.khatm.done||[];const start=new Date(S.khatm.start||todayKey()),finish=new Date(start.getTime()+S.khatm.days*86400000);
+document.getElementById('khatmBox').innerHTML=`<p class="big">📖 اقرأ <b>${pages.toFixed(1)} صفحة يوميًا</b></p><p>يعني تقريبًا <b>${(pages/5).toFixed(1)} صفحة بعد كل صلاة</b> من الصلوات الخمس.</p><p>بدأت: ${start.toLocaleDateString('ar-EG')} — الإتمام المتوقع: <b>${finish.toLocaleDateString('ar-EG')}</b></p>`;
+document.getElementById('khatmBar').style.width=(done.length/30*100)+'%';document.getElementById('khatmProgress').textContent=`قرأت ${done.length} من 30 جزءًا (${Math.round(done.length/30*100)}%) ${done.length===30?'— 🎉 مبارك الختمة! تقبل الله منك.':''}`;
+document.getElementById('khatmGrid').innerHTML=Array.from({length:30},(_,i)=>`<div class="checkitem ${done.includes(i)?'on':''}" onclick="toggleKhatm(${i})">${done.includes(i)?'✅':'⬜'} الجزء ${i+1}</div>`).join('')}
+function setKhatmDays(d){S.khatm.days=d;save();renderKhatm()}
+function toggleKhatm(i){S.khatm.done=S.khatm.done||[];const a=S.khatm.done,j=a.indexOf(i);j>=0?a.splice(j,1):a.push(i);save();renderKhatm()}
+function resetKhatm(){if(!confirm('تبدأ ختمة جديدة وتصفّر الأجزاء؟'))return;S.khatm={days:S.khatm.days||30,done:[],start:todayKey()};save();renderKhatm()}
+const REC_SURAHS=[
+{n:'سورة الإخلاص',t:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'},
+{n:'سورة الفلق',t:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ'},
+{n:'سورة الناس',t:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ'},
+{n:'سورة الكوثر',t:'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ'},
+{n:'سورة العصر',t:'وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ'},
+{n:'سورة الفيل',t:'أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ'}];
+let recShown=0;
+function renderRecitation(){const sel=document.getElementById('recSurah');if(!sel||sel.options.length)return;sel.innerHTML=REC_SURAHS.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');initRecitation()}
+function recWords(){return REC_SURAHS[+document.getElementById('recSurah').value].t.split(/\s+/)}
+function drawRecText(){document.getElementById('recText').innerHTML=recWords().map((w,i)=>`<span class="word ${i<recShown?'':'hiddenWord'}">${w}</span>`).join(' ')}
+function initRecitation(){recShown=0;drawRecText();document.getElementById('recTyped').value='';document.getElementById('recCheck').textContent='';document.getElementById('recGrade').textContent=S.tasmee[REC_SURAHS[+document.getElementById('recSurah').value].n]?`آخر تقييم: ${S.tasmee[REC_SURAHS[+document.getElementById('recSurah').value].n]}`:''}
+function revealRecWord(){recShown=Math.min(recWords().length,recShown+1);drawRecText()}
+function revealRecAll(){recShown=recWords().length;drawRecText()}
+function hideRecAll(){recShown=0;drawRecText()}
+function normArabic(x){return x.replace(/[\u064B-\u065F\u0670۝]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim()}
+function checkRecTyped(){const target=normArabic(REC_SURAHS[+document.getElementById('recSurah').value].t).split(' '),typed=normArabic(document.getElementById('recTyped').value).split(' ').filter(Boolean);let ok=0;target.forEach((w,i)=>{if(typed[i]===w)ok++});const pct=target.length?Math.round(ok/target.length*100):0;document.getElementById('recCheck').innerHTML=`نتيجتك: <b>${pct}%</b> — ${pct===100?'🏆 ممتاز، تسميع كامل!':pct>=80?'👏 قريب جدًا، راجع الكلمات الناقصة.':'🌱 راجع السورة ثم حاول مرة أخرى.'} <small>(${ok} من ${target.length} كلمة في مكانها)</small>`}
+let recRecorder=null,recChunks=[],recStream=null;
+async function startRecAudio(){const msg=document.getElementById('recAudioMsg');try{if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('unsupported');recStream=await navigator.mediaDevices.getUserMedia({audio:true});recChunks=[];recRecorder=new MediaRecorder(recStream);recRecorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};recRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:recRecorder.mimeType||'audio/webm'}),url=URL.createObjectURL(blob),audio=document.getElementById('recAudio');audio.src=url;audio.classList.remove('hidden');document.getElementById('recDownload').innerHTML=`<a href="${url}" download="tasmee-${Date.now()}.webm">⬇️ تنزيل التسجيل</a>`;msg.textContent='✅ تم التسجيل، اسمعه وقارن بالمصحف.';recStream.getTracks().forEach(t=>t.stop())};recRecorder.start();document.getElementById('recStartBtn').disabled=true;document.getElementById('recStopBtn').disabled=false;msg.textContent='🔴 جارٍ التسجيل... سمّع الآن.'}catch(e){msg.textContent='⚠️ لم نتمكن من تشغيل الميكروفون. اسمح للمتصفح باستخدام الميكروفون ثم حاول مرة أخرى.'}}
+function stopRecAudio(){if(recRecorder&&recRecorder.state!=='inactive')recRecorder.stop();document.getElementById('recStartBtn').disabled=false;document.getElementById('recStopBtn').disabled=true}
+function gradeRecitation(g){const name=REC_SURAHS[+document.getElementById('recSurah').value].n,key=name+'-'+todayKey();S.tasmee[name]=g+' — '+todayKey();if(g!=='يحتاج مراجعة'&&!S.tasmee[key]){S.tasmee[key]=1;S.points+=5}save();document.getElementById('recGrade').textContent=`⭐ تقييمك في ${name}: ${g}${g!=='يحتاج مراجعة'?' (+5 نقاط اليوم)':''}`;render()}
+function renderNewSections(){renderCompanions();renderTafsir();renderHadith();drawMiniQuiz('compQuiz');drawMiniQuiz('tafsirQuiz');drawMiniQuiz('hadithQuiz');renderMemorization();renderKhatm();renderRecitation()}
+
+const _render=render;render=function(){_render();renderCreative();renderNames();renderStory();renderPillars();renderTracker();renderNewSections()};
 
 render();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
